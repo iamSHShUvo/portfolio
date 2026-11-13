@@ -25,11 +25,15 @@
       --nav-bg: rgba(10,14,23,0.9); --hero-grad: linear-gradient(180deg,#0c1220 0%,var(--bg) 55%); --toggle-bg: #1e293b;
     }
     * { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
     body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; transition:background .25s,color .25s; }
     a { color:var(--accent); text-decoration:none; transition:color .2s; }
     a:hover { color:var(--accent-2); }
-    nav { position:fixed; top:0; left:0; right:0; z-index:100; background:var(--nav-bg); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); height:64px; display:flex; align-items:center; padding:0 1.5rem; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,0.55); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(255,255,255,0.35); box-shadow:0 8px 32px rgba(15,23,42,0.04); height:64px; display:flex; align-items:center; padding:0 1.5rem; transition:background .3s ease, box-shadow .3s ease; }
+    [data-theme="dark"] nav { background:rgba(10,14,23,0.55); border-bottom:1px solid rgba(255,255,255,0.06); box-shadow:0 8px 32px rgba(0,0,0,0.25); }
     .nav-inner { max-width:1140px; margin:0 auto; width:100%; display:flex; align-items:center; justify-content:space-between; height:100%; position:relative; gap:1rem; }
     .nav-links { display:flex; gap:1.35rem; list-style:none; align-items:center; height:100%; }
     .nav-links a { color:var(--text-muted); font-size:.875rem; font-weight:500; display:flex; align-items:center; height:100%; letter-spacing:-0.01em; }
@@ -258,6 +262,101 @@
       .btn { font-size: 0.88rem; padding: 0.65rem 1.1rem; }
       .org-logo-img.wide { width: 64px; height: 42px; }
     }
+  
+  
+    /* Liquid glass + float on hover */
+    .card, .stat-card, .conf-item, .timeline-item, .training-card, .blog-card, .info-card,
+    .btn, .theme-toggle {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease, color 0.2s ease, filter 0.2s ease, background 0.25s ease;
+    }
+    .card:hover, .stat-card:hover, .conf-item:hover, .timeline-item:hover,
+    .training-card:hover, .blog-card:hover, .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.1),
+        0 0 0 1px rgba(255,255,255,0.35) inset;
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+    [data-theme="dark"] .card:hover,
+    [data-theme="dark"] .stat-card:hover,
+    [data-theme="dark"] .conf-item:hover,
+    [data-theme="dark"] .timeline-item:hover,
+    [data-theme="dark"] .training-card:hover,
+    [data-theme="dark"] .blog-card:hover,
+    [data-theme="dark"] .info-card:hover {
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255,255,255,0.08) inset;
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    /* Liquid highlight layer */
+    .liquid-surface {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background:
+        radial-gradient(220px circle at var(--lx, 50%) var(--ly, 50%),
+          rgba(255,255,255,0.45) 0%,
+          rgba(255,255,255,0.12) 28%,
+          transparent 55%),
+        linear-gradient(125deg,
+          rgba(255,255,255,0.18) 0%,
+          transparent 42%,
+          rgba(2,132,199,0.08) 100%);
+      mix-blend-mode: soft-light;
+    }
+    [data-theme="dark"] .liquid-surface {
+      background:
+        radial-gradient(220px circle at var(--lx, 50%) var(--ly, 50%),
+          rgba(255,255,255,0.22) 0%,
+          rgba(56,189,248,0.1) 30%,
+          transparent 55%),
+        linear-gradient(125deg,
+          rgba(255,255,255,0.08) 0%,
+          transparent 45%,
+          rgba(56,189,248,0.1) 100%);
+      mix-blend-mode: screen;
+    }
+    .is-liquid:hover .liquid-surface { opacity: 1; }
+    /* Buttons: liquid glass fill */
+    .btn {
+      z-index: 0;
+    }
+    .btn .liquid-surface {
+      mix-blend-mode: overlay;
+      background:
+        radial-gradient(140px circle at var(--lx, 50%) var(--ly, 40%),
+          rgba(255,255,255,0.55) 0%,
+          rgba(255,255,255,0.12) 40%,
+          transparent 65%);
+    }
+    .btn:hover, .theme-toggle:hover {
+      transform: translateY(-3px);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.35);
+    }
+    .btn-secondary:hover {
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+    [data-theme="dark"] .btn-secondary:hover {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .theme-toggle:hover {
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    @media (pointer: coarse) {
+      .liquid-surface { display: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -361,6 +460,20 @@
             <li>Built machine-learning classification models with SHAP-based explainability; open-sourced under MIT license.</li>
             <li>Participated in CT simulation, treatment-plan review, and clinical QA (IMRT, VMAT, DIBH-3DCRT) alongside medical physicists.</li>
             <li>Worked with <strong>Dr. Md. Anwarul Islam</strong> (then at Square Hospitals Ltd.; currently Principal Medical Physicist, Clinical Oncology, United Healthcare Services Ltd.) and <strong>Prof. Dr. Md Jahangir Alam</strong> (Ahsania Mission Cancer and General Hospital).</li>
+          </ul>
+        </div>
+        <div class="card timeline-item">
+          <div class="timeline-meta"><div class="timeline-role">Research Intern</div><div class="timeline-date">Oct 2025 - Apr 2026</div></div>
+          <div class="timeline-org">
+            <img src="assets/logos/cbhr.jpg" alt="CBHR" class="org-logo-img sm" />
+            <span>Center for Bio-Health Research Bangladesh (CBHR)</span>
+            <span style="opacity:.4">·</span>
+            <span>Remote · Competitively selected (FRONTIER-02)</span>
+          </div>
+          <ul>
+            <li>Conducted a systematic literature review of <strong>ANKRD22</strong> across 15+ cancer types, cross-verifying 32 primary studies against PubMed and DOI records.</li>
+            <li>Mapped three oncogenic axes (NuSAP1/Wnt, E2F1, glycolytic reprogramming) and the gene&rsquo;s protective role in immune cells.</li>
+            <li>Identified the lack of a TCGA-wide pan-cancer analysis as the central research gap, and designed an analysis workflow (expression, survival, immune infiltration, methylation, pathway enrichment) for follow-up.</li>
           </ul>
         </div>
         <div class="card timeline-item">
@@ -564,7 +677,7 @@
           <span class="conf-role poster">ePoster</span>
         </div>
         <div class="card conf-item">
-          <img src="assets/logos/bmps.png" alt="BPS" class="org-logo-img" />
+          <img src="assets/logos/bps.png" alt="Bangladesh Physical Society" class="org-logo-img" />
           <div>
             <div class="conf-name">ICP 2024</div>
             <div class="conf-full">International Conference on Physics - Bangladesh Physical Society</div>
@@ -573,7 +686,7 @@
           <span class="conf-role poster">Abstract</span>
         </div>
         <div class="card conf-item">
-          <img src="assets/logos/gono.png" alt="University of Dhaka" class="org-logo-img" />
+          <img src="assets/logos/dhaka-university.png" alt="University of Dhaka" class="org-logo-img" />
           <div>
             <div class="conf-name">Research Fair 2024</div>
             <div class="conf-full">Bose Centre for Advanced Study, University of Dhaka</div>
@@ -634,12 +747,16 @@
       <div class="section-header"><div class="section-label">Recognition</div><h2 class="section-title">Awards &amp; Honours</h2></div>
       <div class="card info-card">
         <ul>
-          <li><strong>Best Poster Presentation Award</strong>: 4th ICMPROI 2025 (Bangladesh Medical Physics Society / BRAC University)</li>
-          <li><strong>University Merit Scholarship</strong>: Gono Bishwabidyalay (multiple semesters, 2022-2026)</li>
-          <li><strong>Finalist</strong>: 1st Biology &amp; Bioinformatics Olympiad 2023 (3,000+ applicants), BioPC Bangladesh</li>
-          <li><strong>Quarter-Finalist</strong>: Climate Science Olympiad 2023</li>
-          <li>Top 100: National Marketing Olympiad (AMF / AIUB)</li>
-          <li>Board Merit Scholarship: SSC · Government Merit Scholarships (Class 5, Class 8)</li>
+          <li><strong>Best Poster Presentation Award</strong> (2025): 4th ICMPROI 2025, Dhaka · Bangladesh Medical Physics Society / BRAC University</li>
+          <li><strong>Finalist</strong> (2023): 1st Biology &amp; Bioinformatics Olympiad (3,000+ applicants) · BioPC, Bangladesh</li>
+          <li><strong>University Merit Scholarship</strong> (2022-2026): Multiple semesters · Gono Bishwabidyalay</li>
+          <li><strong>Quarter-Finalist</strong> (2023): Climate Science Olympiad (International)</li>
+          <li><strong>Top 100</strong> (2023): National Marketing Olympiad · AMF / AIUB</li>
+          <li><strong>Generative AI for Marketing</strong> (2025): Professional Certificate · American Marketing Association</li>
+          <li><strong>Board Merit Scholarship</strong> (2017): SSC · Bangladesh Education Board</li>
+          <li><strong>Government Merit Scholarship</strong> (2014): Class 8 / JSC · Ministry of Education</li>
+          <li><strong>Government Merit Scholarship</strong> (2011): Class 5 / Primary · Ministry of Primary &amp; Mass Education</li>
+          <li><strong>Best Reader Award</strong> (2015): Bishwo Sahitto Kendro</li>
         </ul>
       </div>
     </div>
@@ -799,6 +916,42 @@
         iconMenu.style.display = 'block';
         iconClose.style.display = 'none';
       }));
+
+      // Smooth anchor scroll (respects reduced motion)
+      (function smoothAnchorScroll(){
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const id = a.getAttribute('href');
+            if (!id || id === '#') return;
+            const target = document.querySelector(id);
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+            history.pushState(null, '', id);
+          });
+        });
+      })();
+
+      // Liquid surface on cards & buttons
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const targets = document.querySelectorAll('.card, .stat-card, .conf-item, .timeline-item, .training-card, .blog-card, .info-card, .btn, .theme-toggle');
+        targets.forEach((el) => {
+          if (el.querySelector(':scope > .liquid-surface')) return;
+          el.classList.add('is-liquid');
+          const surface = document.createElement('span');
+          surface.className = 'liquid-surface';
+          surface.setAttribute('aria-hidden', 'true');
+          el.appendChild(surface);
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width) * 100;
+            const y = ((e.clientY - r.top) / r.height) * 100;
+            el.style.setProperty('--lx', x + '%');
+            el.style.setProperty('--ly', y + '%');
+          });
+        });
+      }
     })();
   </script>
 </body>
