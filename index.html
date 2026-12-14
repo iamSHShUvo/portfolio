@@ -167,7 +167,16 @@
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
     .hero h1 { font-size:clamp(2.1rem,5vw,3rem); font-weight:700; letter-spacing:-.03em; line-height:1.15; margin-bottom:.75rem; }
     .hero h1 span { background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .hero-subtitle { font-size:1.08rem; color:var(--text-muted); margin-bottom:1.25rem; max-width:540px; }
+    .hero h1 .typed-name { display:inline-block; max-width:100%; clip-path:inset(0 100% 0 0); animation:name-type 2.4s steps(24,end) .2s forwards; }
+    .hero h1 .typed-name::after { content:""; display:inline-block; height:.95em; margin-left:.08em; border-right:2px solid currentColor; vertical-align:-.08em; animation:cursor-blink .75s step-end 3,cursor-hide 0s 2.8s forwards; }
+    @keyframes name-type { to { clip-path:inset(0 0 0 0); } }
+    @keyframes cursor-blink { 50% { opacity:0; } }
+    @keyframes cursor-hide { to { opacity:0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1 .typed-name { clip-path:none; animation:none; }
+      .hero h1 .typed-name::after { display:none; }
+    }
+    .hero-subtitle { font-size:1.08rem; line-height:1.7; color:var(--text-muted); margin-bottom:1.25rem; max-width:600px; text-align:left; }
     .hero-location { display:inline-flex; align-items:center; gap:.4rem; color:var(--text-muted); font-size:.9rem; margin-bottom:1.5rem; }
     .hero-location svg { width:16px; height:16px; flex-shrink:0; }
     .hero-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2rem; }
@@ -186,9 +195,9 @@
     @property --angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
     @keyframes spin-border { to { --angle:360deg; } }
     .hero-photo img { position:relative; z-index:2; width:100%; height:100%; border-radius:20px; object-fit:cover; display:block; }
-    section { padding:4.5rem 1.5rem; }
+    section { padding:3.5rem 1.5rem; }
     .section-inner { max-width:1140px; margin:0 auto; }
-    .section-header { margin-bottom:2.25rem; }
+    .section-header { margin-bottom:1.75rem; }
     .section-label { font-size:.78rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:.4rem; }
     .section-title { font-size:1.8rem; font-weight:700; letter-spacing:-.02em; }
     .section-desc { color:var(--text-muted); font-size:1rem; margin-top:.5rem; max-width:640px; }
@@ -199,7 +208,7 @@
     .stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; text-align:center; box-shadow:var(--shadow); }
     .stat-value { font-size:1.7rem; font-weight:700; color:var(--accent); letter-spacing:-.02em; }
     .stat-label { font-size:.78rem; color:var(--text-muted); margin-top:.25rem; }
-    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.4rem 1.6rem; box-shadow:var(--shadow); transition:border-color .2s,box-shadow .2s; }
+    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.15rem 1.3rem; box-shadow:var(--shadow); transition:border-color .2s,box-shadow .2s; }
     .card:hover { border-color:rgba(2,132,199,.3); box-shadow:var(--shadow-md); }
     .org-logo-img { width:52px; height:52px; border-radius:10px; object-fit:contain; background:#fff; border:1px solid var(--border); padding:5px; flex-shrink:0; }
     [data-theme="dark"] .org-logo-img { background:#f8fafc; }
@@ -250,23 +259,25 @@
     .pub-type img { width:20px; height:20px; object-fit:contain; }
     .pub-title { font-weight:600; font-size:.98rem; margin-bottom:.3rem; }
     .pub-meta { font-size:.86rem; color:var(--text-muted); }
-    .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.15rem; }
-    .skill-group h3 { font-size:.88rem; font-weight:600; margin-bottom:.8rem; color:var(--accent); }
-    .skill-list { display:flex; flex-wrap:wrap; gap:.4rem; }
-    .skill-list span { font-size:.78rem; padding:.28rem .6rem; border-radius:6px; background:var(--bg); border:1px solid var(--border); color:var(--text-muted); }
+    .skills-grid { display:grid; grid-template-columns:1fr; gap:.7rem; }
+    .skill-group { display:grid; grid-template-columns:minmax(170px,220px) minmax(0,1fr); align-items:start; column-gap:1rem; padding:.9rem 1.1rem; }
+    .skill-group h3 { font-size:.88rem; font-weight:600; margin:.2rem 0 0; color:var(--accent); }
+    .skill-list { display:flex; flex-wrap:wrap; gap:.35rem; }
+    .skill-list span { font-size:.76rem; padding:.22rem .5rem; border-radius:6px; background:var(--bg); border:1px solid var(--border); color:var(--text-muted); }
     .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.35rem; }
     .info-card h3 { font-size:1rem; font-weight:600; margin-bottom:.3rem; display:flex; align-items:center; gap:.55rem; }
     .info-card .meta { font-size:.84rem; color:var(--accent); margin-bottom:.7rem; font-family:'JetBrains Mono',monospace; }
     .info-card p, .info-card ul { font-size:.9rem; color:var(--text-muted); }
     .info-card ul { padding-left:1.1rem; }
     .info-card li { margin-bottom:.3rem; }
-    .contact { text-align:center; padding-bottom:5.5rem; }
-    .contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.85rem; margin-top:1.75rem; }
+    .contact { text-align:center; padding-bottom:3rem; }
+    .contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:1.4rem; }
     .contact-link { display:inline-flex; align-items:center; gap:.45rem; padding:.7rem 1.3rem; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; color:var(--text); font-weight:500; font-size:.88rem; transition:all .2s; box-shadow:var(--shadow); }
     .contact-link img { width:18px; height:18px; object-fit:contain; }
     .contact-link svg { width:18px; height:18px; flex:0 0 auto; display:block; }
     .contact-link:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
-    footer { border-top:1px solid var(--border); padding:1.6rem 1.5rem; text-align:center; font-size:.84rem; color:var(--text-muted); background:var(--bg-elevated); }
+    footer { border-top:1px solid var(--border); padding:1rem 1.25rem; text-align:center; font-size:.82rem; line-height:1.5; color:var(--text-muted); background:var(--bg-elevated); }
+    footer p { max-width:960px; margin:0 auto; }
 
     .blog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.25rem; }
     .blog-card { display:flex; flex-direction:column; }
@@ -294,9 +305,9 @@
 
     @media (max-width: 900px) {
       nav { padding: 0 1rem; }
-      section { padding: 3.25rem 1rem; }
+      section { padding: 2.75rem 1rem; }
       .section-title { font-size: 1.5rem; }
-      .section-header { margin-bottom: 1.5rem; }
+      .section-header { margin-bottom: 1.25rem; }
 
       .hero {
         min-height: auto !important;
@@ -317,14 +328,14 @@
       .hero-location { margin-bottom: 0.85rem !important; }
       .hero-tags { margin-bottom: 1rem !important; gap: 0.35rem; }
       .hero-actions { margin-top: 0; }
-      .hero-subtitle { margin-left: auto; margin-right: auto; font-size: 1rem; }
+      .hero-subtitle { margin-left: auto; margin-right: auto; font-size: 1rem; text-align:center; }
       .hero-tags, .hero-actions, .hero-location { justify-content: center; }
       .hero-actions { flex-direction: column; align-items: stretch; max-width: 280px; margin: 0 auto; }
       .hero-actions .btn { justify-content: center; width: 100%; }
 
       .about-grid, .two-col, .training-grid { grid-template-columns: 1fr; gap: 1rem; }
       .stats { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-      .card { padding: 1.15rem 1.2rem; }
+      .card { padding: 1rem 1.05rem; }
 
       .timeline-org { align-items: center; flex-wrap: wrap; row-gap: 0.5rem; }
       .timeline-org .org-logo-img { width: 36px; height: 36px; flex-shrink: 0; object-fit: contain; background: #fff; }
@@ -416,6 +427,10 @@
       .stat-value { font-size: 1.4rem; }
       .btn { font-size: 0.88rem; padding: 0.65rem 1.1rem; }
       .org-logo-img.wide { width: 64px; height: 42px; }
+    }
+    @media (max-width: 600px) {
+      .skill-group { grid-template-columns:1fr; row-gap:.55rem; }
+      .skill-group h3 { margin:0; }
     }
   
   
@@ -547,7 +562,7 @@
     <div class="hero-inner">
       <div>
         <div class="hero-badge">Seeking graduate research opportunities</div>
-        <h1>Md Shahadat Hossen <span>Shuvo</span></h1>
+        <h1><span class="typed-name">Md Shahadat Hossen <span>Shuvo</span></span></h1>
         <p class="hero-subtitle">Medical Physics &amp; Biomedical Engineering graduate researching reliable AI for cancer care, with a focus on <strong style="color:var(--text)">cross-population radiomics and dosiomics, quantitative imaging, radiation therapy, and explainable machine learning</strong> for underrepresented South Asian cohorts.</p>
         <div class="hero-location">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -702,7 +717,7 @@
       <div class="projects-grid">
         <article class="card" style="display:flex;flex-direction:column">
           <div class="project-header"><div class="project-title">LUNG-RP-XAI</div><span class="project-badge">Flagship</span></div>
-          <p class="project-desc">Cross-population generalizability audit comparing 422 TCIA cases with 175 clinical cases from Dhaka (121 Square and 54 Ahsania). The pipeline includes forensic DICOM curation, 107 IBSI-compliant features, Mann-Whitney U testing with FDR correction, PCA, Random Forest models, and SHAP explainability. Texture radiomics showed substantial population shift, while selected physical dosiomic endpoints (including lung Dmean and V20) were more transportable.</p>
+          <p class="project-desc">Evaluates generalizability across 422 TCIA cases and 175 Dhaka clinical cases (121 Square, 54 Ahsania) using 107 IBSI-compliant features. Texture radiomics showed greater population shift than selected dose metrics.</p>
           <div class="project-tags"><span>PyRadiomics</span><span>SHAP</span><span>Domain Shift</span><span>Jupyter</span><span>MIT License</span></div>
           <div class="project-links"><a href="https://github.com/iamSHShUvo/LUNG-RP-XAI" target="_blank" rel="noopener">GitHub →</a><a href="https://zenodo.org/records/20927951" target="_blank" rel="noopener">Zenodo Preprint</a></div>
         </article>
