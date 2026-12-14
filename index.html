@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Md Shahadat Hossen Shuvo | Medical Physics & AI in Oncology</title>
-  <meta name="description" content="Radiomics, Dosiomics & Explainable AI researcher focused on equitable cancer care in South Asia." />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="Medical Physics and Biomedical Engineering graduate researching reliable cancer AI, quantitative imaging, and radiation therapy across underrepresented South Asian cohorts." />
+  <link rel="icon" type="image/png" sizes="256x256" href="profile-favicon.png" />
+  <link rel="apple-touch-icon" href="profile-favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -28,22 +29,138 @@
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .hero-badge::before, .photo-ring { animation: none; }
     }
     body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; transition:background .25s,color .25s; }
     a { color:var(--accent); text-decoration:none; transition:color .2s; }
     a:hover { color:var(--accent-2); }
-    nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,0.55); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(255,255,255,0.35); box-shadow:0 8px 32px rgba(15,23,42,0.04); height:64px; display:flex; align-items:center; padding:0 1.5rem; transition:background .3s ease, box-shadow .3s ease; }
-    [data-theme="dark"] nav { background:rgba(10,14,23,0.55); border-bottom:1px solid rgba(255,255,255,0.06); box-shadow:0 8px 32px rgba(0,0,0,0.25); }
-    .nav-inner { max-width:1140px; margin:0 auto; width:100%; display:flex; align-items:center; justify-content:space-between; height:100%; position:relative; gap:1rem; }
-    .nav-links { display:flex; gap:1.35rem; list-style:none; align-items:center; height:100%; }
-    .nav-links a { color:var(--text-muted); font-size:.875rem; font-weight:500; display:flex; align-items:center; height:100%; letter-spacing:-0.01em; }
-    .nav-links a:hover { color:var(--text); }
-    .nav-cta { background:var(--accent-soft)!important; color:var(--accent)!important; padding:.4rem .85rem!important; border-radius:8px; border:1px solid rgba(2,132,199,.2); height:auto!important; }
-    .theme-toggle { width:38px; height:38px; border-radius:10px; border:1px solid var(--border); background:var(--toggle-bg); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text); transition:all .2s; flex-shrink:0; }
-    .theme-toggle:hover { border-color:var(--accent); color:var(--accent); }
-    .theme-toggle svg { width:18px; height:18px; }
-    .nav-right { display:flex; align-items:center; gap:.75rem; height:100%; }
-    .hero { min-height:100vh; display:flex; align-items:center; padding:7rem 1.5rem 4rem; position:relative; overflow:hidden; background:var(--hero-grad); }
+    a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    nav {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: min(1120px, calc(100% - 24px));
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 0.75rem 0 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.42);
+      backdrop-filter: saturate(200%) blur(24px);
+      -webkit-backdrop-filter: saturate(200%) blur(24px);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow:
+        0 10px 30px rgba(15,23,42,0.08),
+        0 1px 0 rgba(255,255,255,0.8) inset,
+        0 -1px 0 rgba(15,23,42,0.03) inset;
+      transition: background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    nav:hover {
+      background: rgba(255,255,255,0.58);
+      box-shadow:
+        0 14px 36px rgba(15,23,42,0.1),
+        0 1px 0 rgba(255,255,255,0.9) inset;
+    }
+    [data-theme="dark"] nav {
+      background: rgba(12, 16, 28, 0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.4),
+        0 1px 0 rgba(255,255,255,0.08) inset;
+    }
+    [data-theme="dark"] nav:hover {
+      background: rgba(18, 24, 40, 0.7);
+    }
+    .nav-inner { max-width: 100%; margin: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; height: 100%; position: relative; gap: 0.75rem; }
+    .nav-brand { display: inline-flex; align-items: center; color: var(--text); flex: 0 0 auto; min-width: 0; }
+    .nav-brand:hover { color: var(--accent); }
+    .nav-brand-name { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; align-items: center; height: 100%; }
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      height: auto;
+      letter-spacing: -0.01em;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+      background: rgba(2, 132, 199, 0.14);
+      transform: translateY(-1px);
+    }
+    .nav-links a:active {
+      transform: translateY(0);
+      background: rgba(2, 132, 199, 0.18);
+    }
+    [data-theme="dark"] .nav-links a:hover {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.16);
+    }
+    [data-theme="dark"] .nav-links a:active {
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #fff !important;
+      padding: 0.4rem 0.9rem !important;
+      border-radius: 999px !important;
+      border: none !important;
+      height: auto !important;
+    }
+    .nav-cta:hover {
+      background: #0369a1 !important;
+      color: #fff !important;
+      transform: translateY(-1px);
+    }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: all .2s ease;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .theme-toggle { background: rgba(255,255,255,0.06); }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(2, 132, 199, 0.1);
+      transform: translateY(-1px);
+    }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .nav-right { display: flex; align-items: center; gap: 0.5rem; height: 100%; }
+    .menu-toggle {
+      border-radius: 999px !important;
+    }
+    .hero {
+      min-height: auto;
+      display: flex;
+      align-items: center;
+      padding: 5.25rem 1.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-grad);
+    }
+    /* Only tall desktop viewports get near-full height; avoids empty space on phones / "desktop site" mode */
+    @media (min-width: 901px) and (min-height: 720px) {
+      .hero { min-height: calc(100svh - 32px); padding-top: 6.5rem; padding-bottom: 3rem; }
+    }
+    @media (min-width: 901px) and (max-height: 719px) {
+      .hero { min-height: auto; padding-top: 5.5rem; padding-bottom: 2rem; }
+    }
     .hero-inner { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:3.5rem; align-items:center; width:100%; }
     .hero-badge { display:inline-flex; align-items:center; gap:.5rem; background:var(--success-bg); color:var(--success); font-size:.8rem; font-weight:500; padding:.35rem .85rem; border-radius:999px; border:1px solid var(--success-border); margin-bottom:1.25rem; }
     .hero-badge::before { content:''; width:6px; height:6px; background:var(--success); border-radius:50%; animation:pulse 2s infinite; }
@@ -56,6 +173,7 @@
     .hero-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2rem; }
     .tag { font-size:.78rem; font-weight:500; padding:.3rem .7rem; border-radius:6px; background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-muted); }
     .hero-actions { display:flex; flex-wrap:wrap; gap:.85rem; }
+    .btn > *:not(.liquid-surface) { position: relative; z-index: 1; }
     .btn { display:inline-flex; align-items:center; gap:.55rem; padding:.7rem 1.35rem; border-radius:10px; font-weight:500; font-size:.9rem; transition:all .2s; border:none; cursor:pointer; }
     .btn img, .btn svg { width:18px; height:18px; object-fit:contain; }
     .btn-primary { background:var(--accent); color:#fff; }
@@ -104,6 +222,7 @@
     .training-body { font-size:.9rem; color:var(--text-muted); margin-top:.65rem; }
     .training-body ul { padding-left:1.1rem; margin-top:.4rem; }
     .training-body li { margin-bottom:.28rem; }
+    .training-certificate { display:inline-block; margin-top:.5rem; font-weight:600; }
     .conf-grid { display:grid; grid-template-columns:1fr; gap:1rem; }
     .conf-item { display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:start; padding:1.2rem 1.4rem; }
     .conf-name { font-weight:600; font-size:.98rem; line-height:1.35; margin-bottom:.2rem; }
@@ -145,6 +264,7 @@
     .contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.85rem; margin-top:1.75rem; }
     .contact-link { display:inline-flex; align-items:center; gap:.45rem; padding:.7rem 1.3rem; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; color:var(--text); font-weight:500; font-size:.88rem; transition:all .2s; box-shadow:var(--shadow); }
     .contact-link img { width:18px; height:18px; object-fit:contain; }
+    .contact-link svg { width:18px; height:18px; flex:0 0 auto; display:block; }
     .contact-link:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
     footer { border-top:1px solid var(--border); padding:1.6rem 1.5rem; text-align:center; font-size:.84rem; color:var(--text-muted); background:var(--bg-elevated); }
 
@@ -168,8 +288,8 @@
     .menu-toggle svg { width:20px; height:20px; }
 
     @media (max-width: 1100px) {
-      .nav-links { gap: 1rem; }
-      .nav-links a { font-size: 0.82rem; }
+      .nav-links { gap: 0.1rem; }
+      .nav-links a { font-size: 0.8rem; padding-left: 0.5rem; padding-right: 0.5rem; }
     }
 
     @media (max-width: 900px) {
@@ -178,9 +298,25 @@
       .section-title { font-size: 1.5rem; }
       .section-header { margin-bottom: 1.5rem; }
 
-      .hero { padding: 5.5rem 1rem 3rem; min-height: auto; }
-      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
-      .hero-photo { order: -1; width: 200px; height: 200px; margin: 0 auto; }
+      .hero {
+        min-height: auto !important;
+        height: auto !important;
+        padding: 4.5rem 1rem 1.5rem !important;
+        align-items: flex-start;
+      }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1rem;
+        align-items: start;
+      }
+      .hero-photo { order: -1; width: 132px; height: 132px; margin: 0 auto 0.25rem; }
+      .hero-badge { margin-bottom: 0.7rem; }
+      .hero h1 { margin-bottom: 0.45rem; font-size: clamp(1.7rem, 7vw, 2.2rem); }
+      .hero-subtitle { margin-bottom: 0.75rem !important; }
+      .hero-location { margin-bottom: 0.85rem !important; }
+      .hero-tags { margin-bottom: 1rem !important; gap: 0.35rem; }
+      .hero-actions { margin-top: 0; }
       .hero-subtitle { margin-left: auto; margin-right: auto; font-size: 1rem; }
       .hero-tags, .hero-actions, .hero-location { justify-content: center; }
       .hero-actions { flex-direction: column; align-items: stretch; max-width: 280px; margin: 0 auto; }
@@ -219,31 +355,50 @@
       .contact-link { width: 100%; max-width: 280px; justify-content: center; }
 
       .menu-toggle { display: flex; }
+      nav {
+        top: 10px;
+        width: calc(100% - 20px);
+        height: 52px;
+        border-radius: 18px;
+        padding: 0 0.65rem 0 0.85rem;
+      }
       .nav-links {
         display: none;
         position: absolute;
-        top: 64px;
+        top: calc(100% + 10px);
         left: 0;
         right: 0;
         flex-direction: column;
-        background: var(--nav-bg);
-        border-bottom: 1px solid var(--border);
-        padding: 0.5rem 1rem 1rem;
-        gap: 0;
-        box-shadow: var(--shadow-md);
+        background: rgba(255,255,255,0.88);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border: 1px solid rgba(255,255,255,0.5);
+        border-radius: 18px;
+        padding: 0.55rem;
+        gap: 0.15rem;
+        box-shadow: 0 12px 32px rgba(15,23,42,0.12);
         height: auto;
         z-index: 99;
-        max-height: calc(100vh - 64px);
+        max-height: calc(100vh - 80px);
         overflow-y: auto;
+      }
+      [data-theme="dark"] .nav-links {
+        background: rgba(15,20,32,0.92);
+        border-color: rgba(255,255,255,0.08);
       }
       .nav-links.open { display: flex; }
       .nav-links li { width: 100%; }
       .nav-links a {
         height: auto;
-        padding: 0.75rem 0.35rem;
-        border-bottom: 1px solid var(--border);
+        padding: 0.7rem 0.85rem;
+        border-bottom: none;
         width: 100%;
         font-size: 0.95rem;
+        border-radius: 12px;
+      }
+      .nav-links a:hover {
+        background: rgba(2, 132, 199, 0.1);
+        color: var(--accent);
       }
       .nav-links a.nav-cta {
         border: 1px solid rgba(2, 132, 199, 0.25);
@@ -362,6 +517,9 @@
 <body>
   <nav>
     <div class="nav-inner">
+      <a class="nav-brand" href="#home" aria-label="Md Shahadat Hossen Shuvo — home">
+        <span class="nav-brand-name">SHUVO</span>
+      </a>
       <ul class="nav-links" id="navLinks">
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -374,8 +532,8 @@
         </ul>
       <div class="nav-right">
         <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-          <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            <svg class="icon-menu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icon-close" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
           <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -385,28 +543,32 @@
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero" id="home">
     <div class="hero-inner">
       <div>
-        <div class="hero-badge">Open to graduate research opportunities</div>
+        <div class="hero-badge">Seeking graduate research opportunities</div>
         <h1>Md Shahadat Hossen <span>Shuvo</span></h1>
-        <p class="hero-subtitle">Medical Physics &amp; Biomedical Engineering researcher focused on <strong style="color:var(--text)">radiomics, dosiomics, and explainable AI</strong> for equitable cancer care in South Asia, auditing whether models trained on Western data remain reliable for underrepresented populations.</p>
+        <p class="hero-subtitle">Medical Physics &amp; Biomedical Engineering graduate researching reliable AI for cancer care, with a focus on <strong style="color:var(--text)">cross-population radiomics and dosiomics, quantitative imaging, radiation therapy, and explainable machine learning</strong> for underrepresented South Asian cohorts.</p>
         <div class="hero-location">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          Bangladesh
+          Chandpur, Bangladesh
         </div>
         <div class="hero-tags">
           <span class="tag">Radiomics</span><span class="tag">Dosiomics</span><span class="tag">Explainable AI</span>
           <span class="tag">Radiation Oncology</span><span class="tag">Domain Shift</span><span class="tag">Medical Imaging</span>
         </div>
         <div class="hero-actions">
-          <a href="assets/CV_Md_Shahadat_Hossen_Shuvo.pdf" class="btn btn-primary" download>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <a href="assets/CV_Md_Shahadat_Hossen_Shuvo.pdf" class="btn btn-primary" download="CV_Md_Shahadat_Hossen_Shuvo.pdf" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Download CV
           </a>
           <a href="https://github.com/iamSHShUvo" class="btn btn-secondary" target="_blank" rel="noopener">
             <img src="assets/logos/github.png" alt="" />
             GitHub Profile
+          </a>
+          <a href="https://orcid.org/0009-0004-5557-077X" class="btn btn-secondary" target="_blank" rel="noopener">
+            <img src="assets/logos/orcid.png" alt="" />
+            ORCID Profile
           </a>
         </div>
       </div>
@@ -423,14 +585,14 @@
       <div class="section-header"><div class="section-label">About</div><h2 class="section-title">Research Profile</h2></div>
       <div class="about-grid">
         <div class="about-text">
-          <p>I am a medical physics and biomedical engineering graduate focused on <strong>AI in oncology, radiomics and dosiomics, medical imaging, radiation therapy, and explainable AI</strong>. My research asks a practical question before deployment: do machine-learning models developed on one population remain reliable when applied to another, especially where South Asian patients are underrepresented in validation cohorts?</p>
-          <p>I combine hands-on clinical workflow experience (CT simulation, treatment-plan review, IMRT / VMAT / DIBH quality assurance) with reproducible computational research and open-source scientific software. I am seeking graduate research at the intersection of <strong>clinical medical physics, quantitative imaging, trustworthy machine learning, and equitable cancer care</strong>.</p>
+          <p>I am a medical physics and biomedical engineering graduate focused on <strong>reliable AI for cancer research, quantitative medical imaging, radiomics and dosiomics, radiation therapy, explainable AI, and cancer bioinformatics</strong>. My central research question is whether models trained on one population, scanner, or institution can be trusted when applied to another, particularly for underrepresented South Asian cohorts.</p>
+          <p>I combine supervised clinical experience with Elekta Monaco and Varian Eclipse treatment-planning systems, patient-specific QA, and reproducible computational research. I am preparing for graduate research at the intersection of <strong>clinical medical physics, quantitative imaging, trustworthy machine learning, and equitable cancer care</strong>.</p>
           <p><strong>IELTS Academic:</strong> 7.5 (L 8.5 · R 8.0 · W 6.5 · S 7.0) &nbsp;·&nbsp; <strong>CGPA:</strong> 3.63 / 4.00</p>
         </div>
         <div class="stats">
-          <div class="stat-card"><div class="stat-value">597</div><div class="stat-label">Patients analyzed</div></div>
+          <div class="stat-card"><div class="stat-value">597</div><div class="stat-label">Cases · 422 TCIA + 121 Square + 54 Ahsania</div></div>
           <div class="stat-card"><div class="stat-value">107</div><div class="stat-label">Radiomic features</div></div>
-          <div class="stat-card"><div class="stat-value">92.5%</div><div class="stat-label">DICOM recovery rate</div></div>
+          <div class="stat-card"><div class="stat-value">92.5%</div><div class="stat-label">Ahsania DICOM recovery · 54 cases</div></div>
           <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Institutions in study</div></div>
         </div>
       </div>
@@ -443,23 +605,28 @@
       <div class="section-header"><div class="section-label">Experience</div><h2 class="section-title">Research &amp; Clinical Work</h2></div>
       <div class="timeline">
         <div class="card timeline-item">
-          <div class="timeline-meta"><div class="timeline-role">Research Assistant</div><div class="timeline-date">Jan 2025 - Apr 2026</div></div>
+          <div class="timeline-meta"><div class="timeline-role">Clinical Trainee &amp; Research Assistant</div><div class="timeline-date">Oct 2024 - Present · Part-time</div></div>
+          <div class="timeline-org">
+            <img src="assets/logos/ahsania.png" alt="Ahsania Mission" class="org-logo-img sm" />
+            <span><a href="https://amcghbd.org/" target="_blank" rel="noopener">Ahsania Mission Cancer &amp; General Hospital (AMCGH)</a> · One of Bangladesh's largest cancer hospitals</span>
+          </div>
+          <p style="font-size:.9rem;color:var(--text-muted);margin:0 0 .75rem">Supervisor: <a href="https://www.linkedin.com/in/profdrjahangiralam/" target="_blank" rel="noopener">Prof. Dr. Md. Jahangir Alam</a>, Chief Medical Physicist and Head of Radiotherapy.</p>
+          <ul>
+            <li>Observed supervised radiotherapy workflows, CT simulation, planning and delivery, and patient-specific QA; received training on the <strong>Elekta Monaco</strong> treatment-planning system.</li>
+            <li>Contributed to head-and-neck IMRT QA research that won 1st Place and Best Poster at ICMPROI 2025 and was accepted for presentation at IUPESM 2025.</li>
+            <li>Conducted undergraduate lung-cancer thesis research using DICOM imaging and histopathology; exported CT, RT Structure, and RT Dose files after physics-team review. Recovered <strong>92.5%</strong> of corrupted DICOM data from <strong>54 Ahsania cases</strong>.</li>
+          </ul>
+        </div>
+        <div class="card timeline-item">
+          <div class="timeline-meta"><div class="timeline-role">Research Assistant</div><div class="timeline-date">Jan 2025 - Apr 2026 · Part-time</div></div>
           <div class="timeline-org">
             <img src="assets/logos/square.png" alt="Square Hospitals" class="org-logo-img sm" />
-            <span>Square Hospitals Ltd.</span>
-            <span style="opacity:.4">·</span>
-            <img src="assets/logos/ahsania.png" alt="Ahsania Mission" class="org-logo-img sm" />
-            <span>Ahsania Mission Cancer and General Hospital</span>
+            <span><a href="https://www.squarehospital.com/page/57/square-oncology-&amp;-radiotherapy-centre" target="_blank" rel="noopener">Square Cancer Centre, Square Hospitals Ltd.</a></span>
           </div>
-          <p style="font-size:.9rem;color:var(--text-muted);margin:0 0 .75rem">Collaborative research role across two oncology centres in Dhaka (one project, multi-site data and clinical exposure).</p>
+          <p style="font-size:.9rem;color:var(--text-muted);margin:0 0 .75rem">Supervisor: <a href="https://bd.linkedin.com/in/dr-md-anwarul-islam" target="_blank" rel="noopener">Dr. Md. Anwarul Islam, PhD, DIMPCB</a>, Medical Physicist.</p>
           <ul>
-            <li>Led a lung-cancer analytical study using clinical imaging data from two major oncology centres in Dhaka.</li>
-            <li>Developed a forensic DICOM processing pipeline recovering <strong>92.5%</strong> of corrupted local cases.</li>
-            <li>Extracted <strong>107 radiomic and dosiomic features</strong> across 597 patients from three institutions (public TCIA + two local hospitals).</li>
-            <li>Quantified cross-population generalizability; investigated underrepresentation of South Asian cohorts in radiomics/dosiomics validation.</li>
-            <li>Built machine-learning classification models with SHAP-based explainability; open-sourced under MIT license.</li>
-            <li>Participated in CT simulation, treatment-plan review, and clinical QA (IMRT, VMAT, DIBH-3DCRT) alongside medical physicists.</li>
-            <li>Worked with <strong>Dr. Md. Anwarul Islam</strong> (then at Square Hospitals Ltd.; currently Principal Medical Physicist, Clinical Oncology, United Healthcare Services Ltd.) and <strong>Prof. Dr. Md Jahangir Alam</strong> (Ahsania Mission Cancer and General Hospital).</li>
+            <li>Reviewed patient segmentation, target contours, regions of interest, and organs at risk in the <strong>Varian Eclipse</strong> treatment-planning system under medical-physicist supervision.</li>
+            <li>Supported dose and plan checks plus DICOM curation for <strong>121 Square cases</strong>. Together with 54 Ahsania and 422 TCIA cases, the study analyzed <strong>597 patients across three institutions</strong> using <strong>107 IBSI-compliant features</strong>.</li>
           </ul>
         </div>
         <div class="card timeline-item">
@@ -468,20 +635,12 @@
             <img src="assets/logos/cbhr.jpg" alt="CBHR" class="org-logo-img sm" />
             <span>Center for Bio-Health Research Bangladesh (CBHR)</span>
             <span style="opacity:.4">·</span>
-            <span>Remote · Competitively selected (FRONTIER-02)</span>
+            <span>Remote · Competitively selected · 70+ hours (FRONTIER-02)</span>
           </div>
           <ul>
             <li>Conducted a systematic literature review of <strong>ANKRD22</strong> across 15+ cancer types, cross-verifying 32 primary studies against PubMed and DOI records.</li>
             <li>Mapped three oncogenic axes (NuSAP1/Wnt, E2F1, glycolytic reprogramming) and the gene&rsquo;s protective role in immune cells.</li>
             <li>Identified the lack of a TCGA-wide pan-cancer analysis as the central research gap, and designed an analysis workflow (expression, survival, immune infiltration, methylation, pathway enrichment) for follow-up.</li>
-          </ul>
-        </div>
-        <div class="card timeline-item">
-          <div class="timeline-meta"><div class="timeline-role">Project Lead: EMG Nerve Tracking Device</div><div class="timeline-date">2025</div></div>
-          <div class="timeline-org"><span style="font-weight:600;color:var(--text)">Biomedical Hardware Project</span></div>
-          <ul>
-            <li>Designed and prototyped a low-cost EMG device using Arduino Uno and surface electrodes for post-surgical muscle-activation monitoring.</li>
-            <li>Programmed initial data acquisition in C; conducted hardware testing and literature review on signal filtering.</li>
           </ul>
         </div>
       </div>
@@ -496,27 +655,27 @@
         <div class="card">
           <div class="pub-type"><img src="assets/logos/springer.png" alt="Springer" /> Peer-reviewed Springer book chapter</div>
           <div class="pub-title">Innovative Shielding Techniques for Doorless Radiotherapy Bunkers: First Implementation at Gazi Medical College Hospital, Bangladesh</div>
-          <div class="pub-meta">Rahman et al. (incl. Shuvo, M.S.H.) · IFMBE Proceedings · IUPESM World Congress 2025, Adelaide · Springer Nature · <a href="https://link.springer.com/chapter/10.1007/978-3-032-20287-1_35" target="_blank" rel="noopener">Springer chapter</a> · DOI: 10.1007/978-3-032-20287-1_35</div>
+          <div class="pub-meta">Rahman et al. (incl. Shuvo, M.S.H.) · IFMBE Proceedings of IUPESM World Congress 2025, Adelaide · Springer Nature Switzerland · First published online 2 Aug 2026 · <a href="https://doi.org/10.1007/978-3-032-20287-1_35" target="_blank" rel="noopener">Springer chapter</a> · DOI: 10.1007/978-3-032-20287-1_35</div>
         </div>
         <div class="card">
-          <div class="pub-type">BSc Thesis / Preprint</div>
+          <div class="pub-type">Preprint · journal manuscript in preparation</div>
           <div class="pub-title">Cross-Population Generalizability of Lung Cancer Radiomics and Dosiomics: Implications for AI Deployment in a South Asian Cohort</div>
-          <div class="pub-meta">Shuvo, M.S.H. · <a href="https://zenodo.org/records/20927951" target="_blank" rel="noopener">Zenodo preprint</a> · DOI: 10.5281/zenodo.20927951 · Department of Medical Physics &amp; Biomedical Engineering, Gono Bishwabidyalay</div>
+          <div class="pub-meta">Shuvo, M. S. H., Sayed, H. I., Islam, M. A., &amp; Alam, M. J. (2026). Preprint available on Zenodo · <a href="https://doi.org/10.5281/zenodo.20927951" target="_blank" rel="noopener">doi.org/10.5281/zenodo.20927951</a> · Journal manuscript in preparation for peer-reviewed submission.</div>
         </div>
         <div class="card">
-          <div class="pub-type">Accepted abstract</div>
-          <div class="pub-title">Enhanced Patient-Specific QA Protocol for IMRT in Head and Neck Cancer: A multidetector analysis with risk-based assessment</div>
-          <div class="pub-meta">IUPESM World Congress 2025 (Paper ID 168) · Also accepted at ICMPROI 2025</div>
-        </div>
-        <div class="card">
-          <div class="pub-type">Best Poster Award</div>
-          <div class="pub-title">Medical and Environmental Solid Waste Management: A Biotechnical Solution Aligned with UN SDGs</div>
-          <div class="pub-meta">4th ICMPROI 2025 · Bangladesh Medical Physics Society / BRAC University · Also presented at Chemovate (BUET ACS) and MPBME Poster Competition</div>
+          <div class="pub-type">Award-winning poster · accepted at IUPESM 2025</div>
+          <div class="pub-title">Enhanced Patient-Specific Quality Assurance Protocol for IMRT in Head and Neck Cancer: A Comprehensive Multi-Detector Analysis with Risk-Based Assessment</div>
+          <div class="pub-meta">1st Place &amp; Best Poster Presentation Award, 4th ICMPROI 2025, Dhaka · Accepted for poster presentation at IUPESM World Congress 2025, Adelaide (Paper ID 168) · <a href="https://microsites.arinex.com.au/iupesm2025/pdf/abstract_168.pdf" target="_blank" rel="noopener">Abstract PDF</a></div>
         </div>
         <div class="card">
           <div class="pub-type">Indexed conference abstract</div>
           <div class="pub-title">The Rise of Medical Physics in Bangladesh: An Evolving Field with a Promising Outlook</div>
           <div class="pub-meta">Shuvo, M.S.H., Rifat, I.A., Supti, S.I., Rahman, M.M. · Physica Medica 125 (Suppl. 1), 104152 · Elsevier · Abstracts of the 5th European Congress of Medical Physics (ECMP 2024), Munich · <a href="https://www.physicamedica.com/article/S1120-1797(24)00978-5/fulltext" target="_blank" rel="noopener">Publisher link</a></div>
+        </div>
+        <div class="card">
+          <div class="pub-type">Poster presentation</div>
+          <div class="pub-title">Medical and Environmental Solid Waste Management: A Biotechnical Solution Aligned with UN SDGs</div>
+          <div class="pub-meta">BUET ACS Student Chapter · Chemovate 2024</div>
         </div>
         <div class="card">
           <div class="pub-type">Oral presentation</div>
@@ -538,26 +697,25 @@
       <div class="section-header">
         <div class="section-label">Projects</div>
         <h2 class="section-title">Featured Research &amp; Code</h2>
-        <p class="section-desc">Open-source research software and domain-shift tooling, designed for reproducibility and clinical relevance.</p>
+        <p class="section-desc">Research software and biomedical prototypes spanning clinical data, domain shift, and rehabilitation engineering.</p>
       </div>
       <div class="projects-grid">
         <article class="card" style="display:flex;flex-direction:column">
           <div class="project-header"><div class="project-title">LUNG-RP-XAI</div><span class="project-badge">Flagship</span></div>
-          <p class="project-desc">Cross-population generalizability audit of lung-cancer radiomics &amp; dosiomics between Western (TCIA / Maastro) and South Asian cohorts. Forensic DICOM curation, 107 IBSI-compliant features, domain-shift statistics, and SHAP explainability.</p>
+          <p class="project-desc">Cross-population generalizability audit comparing 422 TCIA cases with 175 clinical cases from Dhaka (121 Square and 54 Ahsania). The pipeline includes forensic DICOM curation, 107 IBSI-compliant features, Mann-Whitney U testing with FDR correction, PCA, Random Forest models, and SHAP explainability. Texture radiomics showed substantial population shift, while selected physical dosiomic endpoints (including lung Dmean and V20) were more transportable.</p>
           <div class="project-tags"><span>PyRadiomics</span><span>SHAP</span><span>Domain Shift</span><span>Jupyter</span><span>MIT License</span></div>
           <div class="project-links"><a href="https://github.com/iamSHShUvo/LUNG-RP-XAI" target="_blank" rel="noopener">GitHub →</a><a href="https://zenodo.org/records/20927951" target="_blank" rel="noopener">Zenodo Preprint</a></div>
         </article>
         <article class="card" style="display:flex;flex-direction:column">
-          <div class="project-header"><div class="project-title">domain-shift-audit</div><span class="project-badge">Tool</span></div>
-          <p class="project-desc">Web service that audits domain shift between two hospital cohorts: upload imaging-feature tables, receive per-feature drift statistics (Mann-Whitney U, FDR correction) and a clear transportability verdict.</p>
+          <div class="project-header">          <div class="project-title">domain-shift-audit</div><span class="project-badge">Tool</span></div>
+          <p class="project-desc">Containerized web service for comparing hospital feature cohorts with Mann-Whitney U tests, false-discovery-rate correction, and an automated transportability assessment.</p>
           <div class="project-tags"><span>FastAPI</span><span>SQLite</span><span>Docker</span><span>Python</span></div>
           <div class="project-links"><a href="https://github.com/iamSHShUvo/domain-shift-audit" target="_blank" rel="noopener">GitHub →</a></div>
         </article>
         <article class="card" style="display:flex;flex-direction:column">
-          <div class="project-header"><div class="project-title">HCC-TACE-XAI</div><span class="project-badge">Research</span></div>
-          <p class="project-desc">Research project using Python, PyRadiomics, and Explainable AI to predict treatment response to Transarterial Chemoembolization (TACE) in Hepatocellular Carcinoma (HCC).</p>
-          <div class="project-tags"><span>PyRadiomics</span><span>XAI</span><span>HCC</span><span>TACE</span></div>
-          <div class="project-links"><a href="https://github.com/iamSHShUvo/HCC-TACE-XAI" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="project-header"><div class="project-title">Low-Cost Surface EMG Biofeedback Device for Motor Rehabilitation</div><span class="project-badge">Prototype</span></div>
+          <p class="project-desc">Accessible sEMG prototype for post-surgical sciatica rehabilitation, combining real-time Arduino Uno / Embedded C data acquisition with Python signal filtering to isolate voluntary muscle bursts.</p>
+          <div class="project-tags"><span>Surface EMG</span><span>Arduino Uno</span><span>Embedded C</span><span>Python</span><span>Signal Processing</span></div>
         </article>
       </div>
     </div>
@@ -576,26 +734,28 @@
           <div class="training-header">
             <img src="assets/logos/ictp.png" alt="ICTP" class="org-logo-img" />
             <div>
-              <div class="training-title">ICTP Advanced School in Applied Machine Learning</div>
+              <div class="training-title">ICTP Advanced School in Applied Machine Learning (SMR 4228)</div>
               <div class="training-meta">23-31 July 2026</div>
               <div class="training-org-name">Abdus Salam International Centre for Theoretical Physics · Trieste, Italy</div>
             </div>
           </div>
           <div class="training-body">Completed online. Focused on uncertainty and robustness of deep-learning models for science.
             <ul><li>Uncertainty quantification &amp; Bayesian deep learning</li><li>Simulation-based inference</li><li>Robust foundation models &amp; explainable AI</li><li>Trustworthy AI for scientific applications</li></ul>
+            <a class="training-certificate" href="https://drive.google.com/file/d/1Q-gCWL42mM67lPBZnzjd-4H4-O1GeVdt/view?usp=drive_link" target="_blank" rel="noopener">View certificate →</a>
           </div>
         </article>
         <article class="card">
           <div class="training-header">
             <img src="assets/logos/undip.png" alt="UNDIP" class="org-logo-img" />
             <div>
-              <div class="training-title">Summer Course in Medical Physics 2025</div>
-              <div class="training-meta">12-21 August 2025 · 1,400 minutes</div>
+              <div class="training-title">Summer Course in Medical Physics &amp; Quantitative Imaging</div>
+              <div class="training-meta">12-21 August 2025 · 23.3 hours</div>
               <div class="training-org-name">Diponegoro University · Semarang, Indonesia</div>
             </div>
           </div>
           <div class="training-body">Completed and passed under the Physics Department, Faculty of Science and Mathematics. Certificate No. 81/UN7.F8/HK/VIII/2025.
             <ul><li>CT physics, DICOM hierarchy &amp; tags, PACS</li><li>Computational phantoms &amp; IndoQCT</li><li>CT number, noise/NPS, MTF/TTF, low-contrast detectability</li><li>Slice geometry, alignment &amp; noise reduction</li></ul>
+            <a class="training-certificate" href="https://drive.google.com/file/d/1Q4qcdL_m9JaEg0_tvYjnpXOgRESjVl6b/view?usp=drive_link" target="_blank" rel="noopener">View certificate →</a>
           </div>
         </article>
         <article class="card">
@@ -609,6 +769,7 @@
           </div>
           <div class="training-body">Live sessions covering the full clinical pathway for 3D conformal radiotherapy in resource-limited settings.
             <ul><li>Acceptance, commissioning &amp; CT simulation</li><li>Written planning directives &amp; 3D-CRT planning</li><li>Treatment delivery, portal-image review &amp; QA</li><li>Documentation and clinical workflow</li></ul>
+            <a class="training-certificate" href="https://drive.google.com/file/d/1To2ja9dJtrA2xLEnQUE19zV_ZNEKAvD-/view?usp=drive_link" target="_blank" rel="noopener">View certificate →</a>
           </div>
         </article>
         <article class="card">
@@ -622,6 +783,7 @@
           </div>
           <div class="training-body">Six-month, competitively selected program focused on research methodology and scholarly communication.
             <ul><li>Research design &amp; methodology</li><li>Conference-paper development</li><li>Scholarly writing and peer review</li><li>Program Director: Dr. Alahi Khandaker</li></ul>
+            <a class="training-certificate" href="https://drive.google.com/file/d/1rExdF5OYVgjraP-OIZHxu5Wzpw6HOU9I/view?usp=drive_link" target="_blank" rel="noopener">View certificate →</a>
           </div>
         </article>
       </div>
@@ -642,7 +804,7 @@
           <div>
             <div class="conf-name">AMSTRO 2026 Global Oncology Conference</div>
             <div class="conf-full">Advanced Multidisciplinary Symposium on Translational Oncology</div>
-            <div class="conf-meta">Dubai, UAE · 15 CPD credits · Dubai Health Authority accreditation</div>
+            <div class="conf-meta">Virtual attendee · Dubai, UAE · 15 CPD credits · Dubai Health Authority accreditation (DHA/MTS/ACC/26-0939/A)</div>
           </div>
           <span class="conf-role attend">Attendee</span>
         </div>
@@ -651,7 +813,7 @@
           <div>
             <div class="conf-name">IUPESM World Congress 2025</div>
             <div class="conf-full">International Union for Physical and Engineering Sciences in Medicine: World Congress on Medical Physics and Biomedical Engineering</div>
-            <div class="conf-meta">Adelaide, Australia · Peer-reviewed Springer book chapter published · Abstract (Paper ID 168)</div>
+            <div class="conf-meta">Adelaide, Australia · Springer chapter in the published proceedings · IMRT QA poster accepted (Paper ID 168)</div>
           </div>
           <span class="conf-role oral">Published</span>
         </div>
@@ -663,7 +825,7 @@
           <div>
             <div class="conf-name">4th ICMPROI 2025</div>
             <div class="conf-full">International Conference on Medical Physics in Radiation Oncology &amp; Imaging</div>
-            <div class="conf-meta">Bangladesh Medical Physics Society &amp; BRAC University, Dhaka · Best Poster Award</div>
+            <div class="conf-meta">Bangladesh Medical Physics Society &amp; BRAC University, Dhaka · 1st Place &amp; Best Poster Presentation Award for patient-specific IMRT QA</div>
           </div>
           <span class="conf-role award">Best Poster</span>
         </div>
@@ -734,9 +896,10 @@
           <img src="assets/logos/gono.png" alt="Gono Bishwabidyalay" class="org-logo-img sm" />
           BSc in Medical Physics &amp; Biomedical Engineering
         </h3>
-        <div class="meta">Gono Bishwabidyalay · Oct 2021 - Apr 2026</div>
+        <div class="meta">Gono Bishwabidyalay · Oct 2021 - Oct 2025 · Degree published Apr 2026</div>
         <p>CGPA 3.63 / 4.00 · University Merit Scholarship (multiple semesters)</p>
         <p style="margin-top:.55rem">Coursework: radiation oncology physics, treatment planning, dosimetry, radiation biology, digital signal &amp; image processing, biostatistics, brachytherapy, nuclear medicine, radiological health and safety.</p>
+        <p style="margin-top:.55rem"><strong>Earlier education:</strong> HSC, Savar Cantonment Public School &amp; College (GPA 4.33/5.00, 2019) · SSC, Savar Cantonment Board Boys High School (GPA 5.00/5.00, 2017; Board Merit Scholarship).</p>
       </div>
     </div>
   </section>
@@ -747,10 +910,12 @@
       <div class="section-header"><div class="section-label">Recognition</div><h2 class="section-title">Awards &amp; Honours</h2></div>
       <div class="card info-card">
         <ul>
-          <li><strong>Best Poster Presentation Award</strong> (2025): 4th ICMPROI 2025, Dhaka · Bangladesh Medical Physics Society / BRAC University</li>
+          <li><strong>1st Place &amp; Best Poster Presentation Award</strong> (2025): 4th ICMPROI 2025, Dhaka · Bangladesh Medical Physics Society / BRAC University · Patient-specific IMRT QA · <a href="https://afomp.org/2025/02/27/nmo-activity-report-icmproi-2025-dhaka-bangladesh/" target="_blank" rel="noopener">Award results (AFOMP report)</a></li>
           <li><strong>Finalist</strong> (2023): 1st Biology &amp; Bioinformatics Olympiad (3,000+ applicants) · BioPC, Bangladesh</li>
           <li><strong>University Merit Scholarship</strong> (2022-2026): Multiple semesters · Gono Bishwabidyalay</li>
           <li><strong>Quarter-Finalist</strong> (2023): Climate Science Olympiad (International)</li>
+          <li><strong>Founding Member &amp; Organizer</strong>: Community Care Initiative · Recurring outreach at old-age homes, schools, and orphanages · <a href="https://event-oct-2026.netlify.app/" target="_blank" rel="noopener">Community project</a></li>
+          <li><strong>Volunteer &amp; Relief Organizer</strong>: Bangladesh flood relief in Sylhet (2022) and Cumilla (2024)</li>
           <li><strong>Top 100</strong> (2023): National Marketing Olympiad · AMF / AIUB</li>
           <li><strong>Generative AI for Marketing</strong> (2025): Professional Certificate · American Marketing Association</li>
           <li><strong>Board Merit Scholarship</strong> (2017): SSC · Bangladesh Education Board</li>
@@ -767,8 +932,9 @@
     <div class="section-inner">
       <div class="section-header"><div class="section-label">Skills</div><h2 class="section-title">Technical Proficiencies</h2></div>
       <div class="skills-grid">
-        <div class="card skill-group"><h3>Clinical &amp; Imaging</h3><div class="skill-list"><span>Radiomics</span><span>Dosiomics</span><span>DICOM / PACS</span><span>IMRT QA</span><span>VMAT</span><span>DIBH-3DCRT</span><span>CT Image Quality</span><span>Treatment Planning</span><span>3D Slicer</span><span>IndoQCT</span></div></div>
-        <div class="card skill-group"><h3>Programming &amp; AI</h3><div class="skill-list"><span>Python</span><span>PyRadiomics</span><span>SHAP</span><span>PyTorch</span><span>scikit-learn</span><span>MATLAB</span><span>C / Arduino</span><span>FastAPI</span><span>Biostatistics</span></div></div>
+        <div class="card skill-group"><h3>Clinical &amp; Imaging</h3><div class="skill-list"><span>Radiomics</span><span>Dosiomics</span><span>DICOM / PACS</span><span>Elekta Monaco</span><span>Varian Eclipse</span><span>IMRT QA</span><span>VMAT</span><span>DIBH-3DCRT</span><span>EPID</span><span>Ionisation chamber arrays</span><span>CT Image Quality</span><span>MTF / NPS / SNR / CNR / LCD</span><span>Treatment Planning</span><span>3D Slicer</span><span>IndoQCT</span></div></div>
+        <div class="card skill-group"><h3>Programming &amp; AI</h3><div class="skill-list"><span>Python</span><span>PyRadiomics</span><span>SHAP</span><span>PyTorch</span><span>scikit-learn</span><span>MATLAB</span><span>Embedded C / Arduino</span><span>EMG signal processing</span><span>FastAPI</span><span>SQLite</span><span>Docker</span></div></div>
+        <div class="card skill-group"><h3>Research Methods</h3><div class="skill-list"><span>Cross-population domain shift</span><span>Mann-Whitney U</span><span>FDR correction</span><span>PCA</span><span>Uncertainty quantification</span><span>Statistical hypothesis testing</span><span>Clinical QA</span><span>Cancer bioinformatics</span></div></div>
         <div class="card skill-group"><h3>Web &amp; Tools</h3><div class="skill-list"><span>HTML / CSS / JS</span><span>Docker</span><span>Git</span><span>WordPress</span><span>Canva</span></div></div>
         <div class="card skill-group"><h3>Language &amp; Credentials</h3><div class="skill-list"><span>IELTS 7.5 Academic</span><span>ICTP Applied ML</span><span>Medical Physics Summer Course</span><span>Rayos Contra Cancer EBRT</span></div></div>
       </div>
@@ -826,24 +992,6 @@
               <li>Graduate-level course in global communication and innovation topics</li>
               <li>Accepted after a competitive selection process</li>
               <li><a href="https://weblab.t.u-tokyo.ac.jp/en/lecture/gci/" target="_blank" rel="noopener">Course information →</a></li>
-            </ul>
-          </div>
-        </article>
-        <article class="card">
-          <div class="training-header">
-            <img src="assets/logos/aspire.svg" alt="Aspire Leaders Program" class="org-logo-img" />
-            <div>
-              <div class="training-title">Aspire Leaders Program</div>
-              <div class="training-meta">Cohort 4 · 2026</div>
-              <div class="training-org-name">Aspire Institute</div>
-            </div>
-          </div>
-          <div class="training-body">
-            Accepted into the Aspire Leaders Program, Cohort 4 (2026). Orientation from 19 October 2026; program begins 21 October 2026.
-            <ul>
-              <li>Leadership development for emerging leaders</li>
-              <li>Engage portal orientation and cohort community</li>
-              <li><a href="https://www.aspireleaders.org/program/aspire-leaders-program/" target="_blank" rel="noopener">Program page →</a></li>
             </ul>
           </div>
         </article>
@@ -907,12 +1055,14 @@
       menuBtn.addEventListener('click', () => {
         const open = navLinks.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         iconMenu.style.display = open ? 'none' : 'block';
         iconClose.style.display = open ? 'block' : 'none';
       });
       navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
         navLinks.classList.remove('open');
         menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
         iconMenu.style.display = 'block';
         iconClose.style.display = 'none';
       }));
