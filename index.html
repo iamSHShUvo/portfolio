@@ -166,16 +166,9 @@
     .hero-badge::before { content:''; width:6px; height:6px; background:var(--success); border-radius:50%; animation:pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
     .hero h1 { font-size:clamp(2.1rem,5vw,3rem); font-weight:700; letter-spacing:-.03em; line-height:1.15; margin-bottom:.75rem; }
-    .hero h1 span { background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .hero h1 .typed-name { display:inline-block; max-width:100%; clip-path:inset(0 100% 0 0); animation:name-type 2.4s steps(24,end) .2s forwards; }
-    .hero h1 .typed-name::after { content:""; display:inline-block; height:.95em; margin-left:.08em; border-right:2px solid currentColor; vertical-align:-.08em; animation:cursor-blink .75s step-end 3,cursor-hide 0s 2.8s forwards; }
-    @keyframes name-type { to { clip-path:inset(0 0 0 0); } }
+    .hero h1 .typed-accent { background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero h1 .typing-cursor { display:inline-block; height:.9em; margin-left:.08em; border-left:2px solid currentColor; vertical-align:-.08em; animation:cursor-blink .75s step-end infinite; }
     @keyframes cursor-blink { 50% { opacity:0; } }
-    @keyframes cursor-hide { to { opacity:0; } }
-    @media (prefers-reduced-motion: reduce) {
-      .hero h1 .typed-name { clip-path:none; animation:none; }
-      .hero h1 .typed-name::after { display:none; }
-    }
     .hero-subtitle { font-size:1.08rem; line-height:1.7; color:var(--text-muted); margin-bottom:1.25rem; max-width:600px; text-align:left; }
     .hero-location { display:inline-flex; align-items:center; gap:.4rem; color:var(--text-muted); font-size:.9rem; margin-bottom:1.5rem; }
     .hero-location svg { width:16px; height:16px; flex-shrink:0; }
@@ -562,7 +555,7 @@
     <div class="hero-inner">
       <div>
         <div class="hero-badge">Seeking graduate research opportunities</div>
-        <h1><span class="typed-name">Md Shahadat Hossen <span>Shuvo</span></span></h1>
+        <h1 aria-label="Md Shahadat Hossen Shuvo"><span class="typed-name" aria-hidden="true"><span class="typed-prefix">Md Shahadat Hossen </span><span class="typed-accent">Shuvo</span></span></h1>
         <p class="hero-subtitle">Medical Physics &amp; Biomedical Engineering graduate researching reliable AI for cancer care, with a focus on <strong style="color:var(--text)">cross-population radiomics and dosiomics, quantitative imaging, radiation therapy, and explainable machine learning</strong> for underrepresented South Asian cohorts.</p>
         <div class="hero-location">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -1052,6 +1045,32 @@
     (function(){
       const root=document.documentElement, btn=document.getElementById('themeToggle');
       const sun=btn.querySelector('.icon-sun'), moon=btn.querySelector('.icon-moon');
+      const typedName = document.querySelector('.typed-name');
+      if (typedName && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const segments = Array.from(typedName.children).map((element) => ({
+          element,
+          text: element.textContent
+        }));
+        segments.forEach(({ element }) => { element.textContent = ''; });
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        typedName.appendChild(cursor);
+        const characters = segments.flatMap(({ element, text }) =>
+          Array.from(text, (character) => ({ element, character }))
+        );
+        let characterIndex = 0;
+        const typeNextCharacter = () => {
+          if (characterIndex === characters.length) {
+            window.setTimeout(() => cursor.remove(), 650);
+            return;
+          }
+          const { element, character } = characters[characterIndex++];
+          element.appendChild(document.createTextNode(character));
+          window.setTimeout(typeNextCharacter, 68);
+        };
+        typeNextCharacter();
+      }
       // Always open in light mode unless the user previously switched to dark
       const stored = localStorage.getItem('theme');
       const initial = stored === 'dark' ? 'dark' : 'light';
