@@ -314,12 +314,15 @@
     footer { border-top:1px solid var(--border); padding:1rem 1.25rem; text-align:center; font-size:.82rem; line-height:1.5; color:var(--text-muted); background:var(--bg-elevated); }
     footer p { max-width:960px; margin:0 auto; }
 
-    .blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); align-items:start; gap:1.25rem; }
-    .blog-card { display:flex; flex-direction:column; }
-    .blog-meta { font-size:.78rem; color:var(--accent); font-family:'JetBrains Mono',monospace; margin-bottom:.4rem; }
-    .blog-title { font-weight:600; font-size:1.05rem; margin-bottom:.5rem; line-height:1.35; color:var(--text); }
-    .blog-card:hover .blog-title { color:var(--accent); }
-    .blog-excerpt { font-size:.9rem; color:var(--text-muted); margin-bottom:.9rem; }
+    .blog-grid { display:grid; gap:0; }
+    .blog-entry { position:relative; display:grid; grid-template-columns:128px minmax(0,1fr); gap:1.15rem; align-items:start; padding:.85rem 0; color:inherit; text-decoration:none; }
+    .blog-entry::after { position:absolute; right:0; bottom:-1px; left:0; height:1px; background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent); background-size:200% 100%; content:""; opacity:.55; animation:update-border-flow 7s ease-in-out infinite; }
+    .blog-entry:nth-child(even)::after { animation-delay:-3.5s; }
+    .blog-meta { color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:.8rem; font-weight:400; line-height:1.4; }
+    .blog-content { min-width:0; }
+    .blog-title { margin-bottom:.35rem; color:var(--text); font-size:1.05rem; font-weight:600; line-height:1.35; }
+    .blog-entry:hover .blog-title { color:var(--accent); }
+    .blog-excerpt { margin:0 0 .4rem; color:var(--text-muted); font-size:.9rem; line-height:1.5; }
     .blog-link { font-size:.85rem; font-weight:500; }
     .updates-list { display:grid; gap:0; margin:0; padding:0; list-style:none; }
     .updates-list li { position:relative; border-bottom:1px solid var(--border); }
@@ -333,9 +336,14 @@
     .update-status { margin-right:.35rem; color:var(--accent); font-size:.78rem; font-weight:650; }
     .update-body strong { color:var(--text); font-weight:600; }
     @media (prefers-reduced-motion:reduce) {
-      .updates-list li::after { animation:none; opacity:.45; }
+      .updates-list li::after, .blog-entry::after { animation:none; opacity:.45; }
     }
     @media (max-width:600px) {
+      .blog-entry { grid-template-columns:88px minmax(0,1fr); gap:.65rem; padding:.75rem 0; }
+      .blog-meta { font-size:.7rem; }
+      .blog-title { font-size:.92rem; }
+      .blog-excerpt { font-size:.8rem; line-height:1.45; }
+      .blog-link { font-size:.78rem; }
       .update-card { grid-template-columns:88px minmax(0,1fr); gap:.65rem; padding:.75rem 0; }
       .update-date { font-size:.7rem; }
       .update-body { font-size:.82rem; line-height:1.45; }
@@ -481,7 +489,7 @@
   
   
     /* Liquid glass + float on hover */
-    .card, .stat-card, .conf-item, .timeline-item, .training-card, .blog-card, .info-card,
+    .card, .stat-card, .conf-item, .timeline-item, .training-card, .info-card,
     .btn, .theme-toggle {
       position: relative;
       overflow: hidden;
@@ -489,7 +497,7 @@
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease, color 0.2s ease, filter 0.2s ease, background 0.25s ease;
     }
     .card:hover, .stat-card:hover, .conf-item:hover, .timeline-item:hover,
-    .training-card:hover, .blog-card:hover, .info-card:hover {
+    .training-card:hover, .info-card:hover {
       transform: translateY(-5px);
       box-shadow:
         0 14px 36px rgba(15, 23, 42, 0.1),
@@ -501,7 +509,6 @@
     [data-theme="dark"] .conf-item:hover,
     [data-theme="dark"] .timeline-item:hover,
     [data-theme="dark"] .training-card:hover,
-    [data-theme="dark"] .blog-card:hover,
     [data-theme="dark"] .info-card:hover {
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.4),
@@ -1060,17 +1067,21 @@
         <p class="section-desc">Notes on medical physics, research, and ideas I am learning and sharing. Also on <a href="https://medium.com/@27shuvo" target="_blank" rel="noopener">Medium</a>.</p>
       </div>
       <div class="blog-grid">
-        <a class="card blog-card" href="https://medium.com/@27shuvo/behind-the-2026-nobel-prize-in-physiology-or-medicine-how-optogenetics-lets-scientists-switch-fc01d9a7a158" target="_blank" rel="noopener" style="text-decoration:none">
-          <div class="blog-meta">2026 · Medium / LinkedIn Newsletter</div>
-          <div class="blog-title">Behind the 2026 Nobel Prize in Physiology or Medicine: How Optogenetics Lets Scientists Switch Cells On and Off</div>
-          <p class="blog-excerpt">A plain-language look at optogenetics and why the 2026 Nobel Prize in Physiology or Medicine matters for how we understand and control living systems.</p>
-          <span class="blog-link">Read on Medium →</span>
+        <a class="blog-entry" href="https://medium.com/@27shuvo/behind-the-2026-nobel-prize-in-physiology-or-medicine-how-optogenetics-lets-scientists-switch-fc01d9a7a158" target="_blank" rel="noopener">
+          <div class="blog-meta">2026</div>
+          <div class="blog-content">
+            <div class="blog-title">Behind the 2026 Nobel Prize in Physiology or Medicine: How Optogenetics Lets Scientists Switch Cells On and Off</div>
+            <p class="blog-excerpt">A plain-language look at optogenetics and why the 2026 Nobel Prize in Physiology or Medicine matters for how we understand and control living systems.</p>
+            <span class="blog-link">Read on Medium →</span>
+          </div>
         </a>
-        <a class="card blog-card" href="https://medium.com/@27shuvo/medical-physics-where-science-meets-humanity-4dbd4d647187" target="_blank" rel="noopener" style="text-decoration:none">
-          <div class="blog-meta">2025 · Medium / LinkedIn Newsletter</div>
-          <div class="blog-title">Medical Physics: Where Science Meets Humanity</div>
-          <p class="blog-excerpt">What it means to study medical physics: the quiet work behind radiation therapy, precision, and a personal philosophy of making the invisible matter.</p>
-          <span class="blog-link">Read on Medium →</span>
+        <a class="blog-entry" href="https://medium.com/@27shuvo/medical-physics-where-science-meets-humanity-4dbd4d647187" target="_blank" rel="noopener">
+          <div class="blog-meta">2025</div>
+          <div class="blog-content">
+            <div class="blog-title">Medical Physics: Where Science Meets Humanity</div>
+            <p class="blog-excerpt">What it means to study medical physics: the quiet work behind radiation therapy, precision, and a personal philosophy of making the invisible matter.</p>
+            <span class="blog-link">Read on Medium →</span>
+          </div>
         </a>
       </div>
     </div>
@@ -1253,7 +1264,7 @@
 
       // Liquid surface on cards & buttons
       if (window.matchMedia('(pointer: fine)').matches) {
-        const targets = document.querySelectorAll('.card, .stat-card, .conf-item, .timeline-item, .training-card, .blog-card, .info-card, .btn, .theme-toggle');
+        const targets = document.querySelectorAll('.card, .stat-card, .conf-item, .timeline-item, .training-card, .info-card, .btn, .theme-toggle');
         targets.forEach((el) => {
           if (el.querySelector(':scope > .liquid-surface')) return;
           el.classList.add('is-liquid');
