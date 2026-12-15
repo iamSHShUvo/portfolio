@@ -321,13 +321,25 @@
     .blog-card:hover .blog-title { color:var(--accent); }
     .blog-excerpt { font-size:.9rem; color:var(--text-muted); margin-bottom:.9rem; }
     .blog-link { font-size:.85rem; font-weight:500; }
-    .updates-list { display:flex; flex-direction:column; gap:1rem; }
-    .update-item { display:grid; grid-template-columns:100px 1fr; gap:1rem; align-items:start; }
-    .update-date { font-size:.8rem; color:var(--accent); font-family:'JetBrains Mono',monospace; padding-top:.15rem; }
-    .update-body { font-size:.94rem; color:var(--text-muted); }
-    .update-body strong { color:var(--text); font-weight:500; }
+    .updates-list { display:grid; gap:0; margin:0; padding:0; list-style:none; }
+    .updates-list li { position:relative; border-bottom:1px solid var(--border); }
+    .updates-list li::after { position:absolute; right:0; bottom:-1px; left:0; height:1px; background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent); background-size:200% 100%; content:""; opacity:.55; animation:update-border-flow 7s ease-in-out infinite; }
+    .updates-list li:nth-child(even)::after { animation-delay:-3.5s; }
+    @keyframes update-border-flow { 0%,100% { background-position:100% 0; opacity:.25; } 50% { background-position:0 0; opacity:.75; } }
+    .update-card { display:grid; grid-template-columns:128px minmax(0,1fr); gap:1.15rem; align-items:start; padding:.85rem 0; }
+    .update-meta { display:flex; flex-direction:column; align-items:flex-start; padding-top:.08rem; }
+    .update-date { display:block; color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:.8rem; font-weight:400; line-height:1.4; }
+    .update-body { display:-webkit-box; overflow:hidden; margin:0; color:var(--text-muted); font-size:.92rem; line-height:1.55; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+    .update-status { margin-right:.35rem; color:var(--accent); font-size:.78rem; font-weight:650; }
+    .update-body strong { color:var(--text); font-weight:600; }
+    @media (prefers-reduced-motion:reduce) {
+      .updates-list li::after { animation:none; opacity:.45; }
+    }
     @media (max-width:600px) {
-      .update-item { grid-template-columns:1fr; gap:0.25rem; }
+      .update-card { grid-template-columns:88px minmax(0,1fr); gap:.65rem; padding:.75rem 0; }
+      .update-date { font-size:.7rem; }
+      .update-body { font-size:.82rem; line-height:1.45; }
+      .update-status { font-size:.72rem; }
     }
 
     .menu-toggle { display:none; width:38px; height:38px; border-radius:10px; border:1px solid var(--border); background:var(--toggle-bg); cursor:pointer; align-items:center; justify-content:center; color:var(--text); flex-shrink:0; }
@@ -663,15 +675,14 @@
       <div class="section-header"><div class="section-label">About</div><h2 class="section-title">Research Profile</h2></div>
       <div class="about-grid">
         <div class="about-text">
-          <p>I am a medical physics and biomedical engineering graduate focused on <strong>reliable AI for cancer research, quantitative medical imaging, radiomics and dosiomics, radiation therapy, explainable AI, and cancer bioinformatics</strong>. My central research question is whether models trained on one population, scanner, or institution can be trusted when applied to another, particularly for underrepresented South Asian cohorts.</p>
-          <p>I combine supervised clinical experience with Elekta Monaco and Varian Eclipse treatment-planning systems, patient-specific QA, and reproducible computational research. I am preparing for graduate research at the intersection of <strong>clinical medical physics, quantitative imaging, trustworthy machine learning, and equitable cancer care</strong>.</p>
-          <p><strong>IELTS Academic:</strong> 7.5 (L 8.5 · R 8.0 · W 6.5 · S 7.0) &nbsp;·&nbsp; <strong>CGPA:</strong> 3.63 / 4.00</p>
+          <p>I am a Medical Physics and Biomedical Engineering graduate focused on medical imaging, radiation oncology, and reliable AI for cancer care. My research combines radiomics, dosiomics, explainable machine learning, and domain-shift analysis to improve model performance across scanners and patient populations.</p>
+          <p>Clinical and research training at Square Cancer Centre and Ahsania Mission Cancer &amp; General Hospital gave me experience in CT simulation, treatment planning, and patient-specific quality assurance. I have developed <a href="https://github.com/iamSHShUvo/LUNG-RP-XAI" target="_blank" rel="noopener"><strong>LUNG-RP-XAI</strong></a> and <a href="https://github.com/iamSHShUvo/domain-shift-audit" target="_blank" rel="noopener"><strong>Domain Shift Audit</strong></a>, contributed to peer-reviewed publications, presented at international medical physics congresses, and received a Best Poster award. I am preparing for graduate study in medical physics and imaging AI.</p>
         </div>
         <div class="stats">
-          <div class="stat-card"><div class="stat-value">597</div><div class="stat-label">Cases · 422 TCIA + 121 Square + 54 Ahsania</div></div>
-          <div class="stat-card"><div class="stat-value">107</div><div class="stat-label">Radiomic features</div></div>
-          <div class="stat-card"><div class="stat-value">92.5%</div><div class="stat-label">Ahsania DICOM recovery · 54 cases</div></div>
-          <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Institutions in study</div></div>
+          <div class="stat-card"><div class="stat-value">597</div><div class="stat-label">Cases · TCIA + two hospital cohorts</div></div>
+          <div class="stat-card"><div class="stat-value">107</div><div class="stat-label">IBSI-compliant features evaluated</div></div>
+          <div class="stat-card"><div class="stat-value">92.5%</div><div class="stat-label">DICOM data recovered · 54 cases</div></div>
+          <div class="stat-card"><div class="stat-value">1st Place</div><div class="stat-label">Best Poster · ICMPROI 2025</div></div>
         </div>
       </div>
     </div>
@@ -773,7 +784,6 @@
   <section id="projects" style="background:var(--bg-elevated)">
     <div class="section-inner">
       <div class="section-header">
-        <div class="section-label">Projects</div>
         <h2 class="section-title">Featured Research &amp; Code</h2>
         <p class="section-desc">Research software and biomedical prototypes spanning clinical data, domain shift, and rehabilitation engineering.</p>
       </div>
@@ -803,7 +813,6 @@
   <section id="training">
     <div class="section-inner">
       <div class="section-header">
-        <div class="section-label">Training</div>
         <h2 class="section-title">International Academic Training</h2>
         <p class="section-desc">Focused programs spanning trustworthy machine learning, medical imaging physics, and clinical radiation therapy.</p>
       </div>
@@ -872,7 +881,6 @@
   <section id="conferences" style="background:var(--bg-elevated)">
     <div class="section-inner">
       <div class="section-header">
-        <div class="section-label">Conferences</div>
         <h2 class="section-title">Conference Attendance &amp; Participation</h2>
         <p class="section-desc">Peer-reviewed presentations, awards, and accredited scientific events: national and international.</p>
       </div>
@@ -1048,7 +1056,6 @@
   <section id="blog" style="background:var(--bg-elevated)">
     <div class="section-inner">
       <div class="section-header">
-        <div class="section-label">Blog</div>
         <h2 class="section-title">Writing &amp; Reflections</h2>
         <p class="section-desc">Notes on medical physics, research, and ideas I am learning and sharing. Also on <a href="https://medium.com/@27shuvo" target="_blank" rel="noopener">Medium</a>.</p>
       </div>
@@ -1073,30 +1080,35 @@
   <section id="updates">
     <div class="section-inner">
       <div class="section-header">
-        <div class="section-label">Updates</div>
-        <h2 class="section-title">What I Am Doing Now</h2>
-        <p class="section-desc">Current programs and recent acceptances.</p>
+        <h2 class="section-title">Recent Milestones</h2>
+        <p class="section-desc">Recent research, training, and academic milestones.</p>
       </div>
-      <div class="training-grid">
-        <article class="card">
-          <div class="training-header">
-            <img src="assets/logos/matsuo.png" alt="Matsuo Laboratory" class="org-logo-img" />
-            <div>
-              <div class="training-title">GCI World 2026 September</div>
-              <div class="training-meta">Accepted · Starting 2026</div>
-              <div class="training-org-name">Matsuo Laboratory · The University of Tokyo</div>
-            </div>
-          </div>
-          <div class="training-body">
-            Selected for the GCI World 2026 September lecture course administered by the Matsuo Laboratory, University of Tokyo.
-            <ul>
-              <li>Graduate-level course in global communication and innovation topics</li>
-              <li>Accepted after a competitive selection process</li>
-              <li><a href="https://weblab.t.u-tokyo.ac.jp/en/lecture/gci/" target="_blank" rel="noopener">Course information →</a></li>
-            </ul>
-          </div>
-        </article>
-      </div>
+      <ol class="updates-list" aria-label="Recent research and academic updates">
+        <li>
+          <article class="update-card">
+            <div class="update-meta"><time class="update-date" datetime="2026-09">Sep-Dec 2026</time></div>
+            <p class="update-body"><span class="update-status">Ongoing:</span> Learning Data Science and Business through the Matsuo Lab program at The University of Tokyo, alongside GCI World.</p>
+          </article>
+        </li>
+        <li>
+          <article class="update-card">
+            <div class="update-meta"><time class="update-date" datetime="2026-09">Sep 2026</time></div>
+            <p class="update-body"><span class="update-status">Accepted:</span> Abstract 26-272, “The AI Learned the Scanner, Not the Tumor,” for the AOCMP 2026 Young Investigator Competition in Busan, South Korea.</p>
+          </article>
+        </li>
+        <li>
+          <article class="update-card">
+            <div class="update-meta"><time class="update-date" datetime="2026-08">Aug 2026</time></div>
+            <p class="update-body"><span class="update-status">Published:</span> Co-authored a peer-reviewed chapter on doorless radiotherapy bunker shielding in IFMBE Proceedings by Springer Nature; IELTS Academic 7.5.</p>
+          </article>
+        </li>
+        <li>
+          <article class="update-card">
+            <div class="update-meta"><time class="update-date" datetime="2026-07">Jul 2026</time></div>
+            <p class="update-body"><span class="update-status">Completed:</span> ICTP Advanced School in Applied Machine Learning in Trieste, focused on uncertainty quantification, Bayesian deep learning, and model robustness.</p>
+          </article>
+        </li>
+      </ol>
     </div>
   </section>
 
