@@ -30,11 +30,15 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .hero-badge::before, .photo-ring { animation: none; }
+      .hero-photo::before { transition: none; }
+      .scroll-reveal { opacity:1 !important; transform:none !important; transition:none !important; }
     }
     body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; transition:background .25s,color .25s; }
     a { color:var(--accent); text-decoration:none; transition:color .2s; }
     a:hover { color:var(--accent-2); }
     a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .skip-link { position:fixed; top:12px; left:12px; z-index:101; padding:.65rem 1rem; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; transform:translateY(-160%); }
+    .skip-link:focus { color:#fff; transform:translateY(0); }
     nav {
       position: fixed;
       top: 12px;
@@ -156,22 +160,20 @@
     }
     /* Only tall desktop viewports get near-full height; avoids empty space on phones / "desktop site" mode */
     @media (min-width: 901px) and (min-height: 720px) {
-      .hero { min-height: calc(100svh - 32px); padding-top: 6.5rem; padding-bottom: 3rem; }
+      .hero { min-height: calc(100svh - 32px); padding-top: 6.5rem; padding-bottom: 2rem; }
     }
     @media (min-width: 901px) and (max-height: 719px) {
-      .hero { min-height: auto; padding-top: 5.5rem; padding-bottom: 2rem; }
+      .hero { min-height: auto; padding-top: 5.5rem; padding-bottom: 1.5rem; }
     }
     .hero-inner { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:3.5rem; align-items:center; width:100%; }
     .hero-badge { display:inline-flex; align-items:center; gap:.5rem; background:var(--success-bg); color:var(--success); font-size:.8rem; font-weight:500; padding:.35rem .85rem; border-radius:999px; border:1px solid var(--success-border); margin-bottom:1.25rem; }
     .hero-badge::before { content:''; width:6px; height:6px; background:var(--success); border-radius:50%; animation:pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-    .hero h1 { font-size:clamp(2.1rem,5vw,3rem); font-weight:700; letter-spacing:-.03em; line-height:1.15; margin-bottom:.75rem; }
+    .hero h1 { font-size:clamp(2.1rem,5vw,3rem); font-weight:700; letter-spacing:-.03em; line-height:1.15; margin:.6rem 0 .4rem; }
     .hero h1 .typed-accent { background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .hero h1 .typing-cursor { display:inline-block; height:.9em; margin-left:.08em; border-left:2px solid currentColor; vertical-align:-.08em; animation:cursor-blink .75s step-end infinite; }
     @keyframes cursor-blink { 50% { opacity:0; } }
     .hero-subtitle { font-size:1.08rem; line-height:1.7; color:var(--text-muted); margin-bottom:1.25rem; max-width:600px; text-align:left; }
-    .hero-location { display:inline-flex; align-items:center; gap:.4rem; color:var(--text-muted); font-size:.9rem; margin-bottom:1.5rem; }
-    .hero-location svg { width:16px; height:16px; flex-shrink:0; }
     .hero-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2rem; }
     .tag { font-size:.78rem; font-weight:500; padding:.3rem .7rem; border-radius:6px; background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-muted); }
     .hero-actions { display:flex; flex-wrap:wrap; gap:.85rem; }
@@ -182,13 +184,46 @@
     .btn-primary:hover { filter:brightness(1.1); color:#fff; transform:translateY(-1px); }
     .btn-secondary { background:var(--bg-elevated); color:var(--text); border:1px solid var(--border); }
     .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
-    .hero-photo { position:relative; width:280px; height:280px; margin:0 auto; }
-    .photo-ring { position:absolute; inset:-4px; border-radius:24px; background:conic-gradient(from var(--angle,0deg),#4285f4,#ea4335,#fbbc05,#34a853,#4285f4); animation:spin-border 4s linear infinite; z-index:0; }
-    .photo-ring::before { content:''; position:absolute; inset:3px; border-radius:21px; background:var(--bg); z-index:1; }
+    .hero-photo { position:relative; width:280px; height:280px; margin:0 auto; padding:0; border:0; background:transparent; cursor:pointer; isolation:isolate; }
+    .hero-photo::before { content:''; position:absolute; inset:-16%; border-radius:28px; background:radial-gradient(circle,rgba(56,189,248,.28),rgba(99,102,241,.12) 48%,transparent 72%); filter:blur(14px); opacity:.8; transition:opacity .35s,transform .45s; z-index:0; }
+    .photo-ring { position:absolute; inset:-6px; border-radius:26px; background:conic-gradient(from var(--angle,0deg),#4285f4,#ea4335,#fbbc05,#34a853,#4285f4); animation:spin-border 6s linear infinite; z-index:1; }
+    .photo-ring::before { content:''; position:absolute; inset:5px; border-radius:21px; background:var(--bg); z-index:1; }
     @property --angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
     @keyframes spin-border { to { --angle:360deg; } }
-    .hero-photo img { position:relative; z-index:2; width:100%; height:100%; border-radius:20px; object-fit:cover; display:block; }
+    .hero-photo img { position:relative; z-index:2; width:100%; height:100%; border-radius:20px; object-fit:cover; display:block; transition:box-shadow .4s; }
+    .linac-overlay { position:absolute; left:-14.2857%; top:-14.2857%; width:128.5714%; height:128.5714%; display:block; z-index:4; opacity:0; pointer-events:none; transform:scale(.97); transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1); overflow:visible; }
+    .gantry-track { fill:none; stroke:var(--text-muted); stroke-width:5; stroke-dasharray:10 3 2 3; opacity:.45; }
+    .gantry-track-marker { fill:var(--accent); opacity:.58; }
+    .gantry-rotor { transform-box:view-box; transform-origin:center; }
+    .linac-head { fill:var(--bg-elevated); stroke:var(--accent); stroke-width:2; }
+    .linac-detail { fill:none; stroke:var(--accent); stroke-width:1.5; stroke-linecap:round; }
+    .mlc-housing { fill:var(--bg-elevated); stroke:var(--accent); stroke-width:1.5; }
+    .mlc-leaf { stroke:var(--accent); stroke-width:1.3; }
+    .treatment-field { opacity:0; transition:opacity .3s ease; }
+    .field-scanline { fill:none; stroke:url(#fieldScan); stroke-width:3; stroke-linecap:round; stroke-dasharray:42 234; stroke-dashoffset:276; opacity:0; }
+    .couch-baseplate { fill:var(--bg-elevated); stroke:var(--accent); stroke-width:2; stroke-linejoin:round; }
+    .couch-detail { fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; }
+    .hero-photo:hover .linac-overlay, .hero-photo:focus-visible .linac-overlay, .hero-photo.is-delivering .linac-overlay { opacity:1; transform:scale(1); }
+    .hero-photo:hover .treatment-field, .hero-photo:focus-visible .treatment-field, .hero-photo.is-delivering .treatment-field { opacity:1; }
+    .hero-photo:hover .field-scanline, .hero-photo:focus-visible .field-scanline, .hero-photo.is-delivering .field-scanline { animation:field-sweep 2.5s linear infinite; }
+    .hero-photo:hover .gantry-rotor, .hero-photo:focus-visible .gantry-rotor { animation:gantry-rotation 9s linear infinite; }
+    .hero-photo.is-delivering .gantry-rotor { animation:gantry-rotation 6.5s cubic-bezier(.45,0,.2,1) 1 forwards; }
+    .hero-photo:hover::before, .hero-photo:focus-visible::before { opacity:1; transform:scale(1.08); }
+    .hero-photo:hover img, .hero-photo:focus-visible img { box-shadow:0 18px 48px rgba(15,23,42,.24); }
+    @keyframes gantry-rotation { to { transform:rotate(360deg); } }
+    @keyframes field-sweep { 0% { stroke-dashoffset:276; opacity:0; } 10% { opacity:.9; } 90% { opacity:.9; } 100% { stroke-dashoffset:0; opacity:0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photo::before, .hero-photo img, .linac-overlay { transition:none; }
+      .hero-photo:hover::before, .hero-photo:focus-visible::before { opacity:.8; transform:none; }
+      .hero-photo:hover img, .hero-photo:focus-visible img { transform:none; }
+      .hero-photo:hover .linac-overlay, .hero-photo:focus-visible .linac-overlay, .hero-photo.is-delivering .linac-overlay { opacity:1; transform:none; }
+      .hero-photo:hover .treatment-field, .hero-photo:focus-visible .treatment-field, .hero-photo.is-delivering .treatment-field { opacity:.55; transition:none; }
+      .hero-photo:hover .field-scanline, .hero-photo:focus-visible .field-scanline, .hero-photo.is-delivering .field-scanline { animation:none; stroke-dashoffset:0; opacity:.7; }
+      .hero-photo:hover .gantry-rotor, .hero-photo:focus-visible .gantry-rotor, .hero-photo.is-delivering .gantry-rotor { animation:none; transform:none; }
+    }
     section { padding:3.5rem 1.5rem; }
+    .scroll-reveal { opacity:0; transform:translateY(16px); transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1); }
+    .scroll-reveal.is-visible { opacity:1; transform:translateY(0); }
     .section-inner { max-width:1140px; margin:0 auto; }
     .section-header { margin-bottom:1.75rem; }
     .section-label { font-size:.78rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:.4rem; }
@@ -197,10 +232,10 @@
     .about-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:2.5rem; }
     .about-text p { color:var(--text-muted); margin-bottom:1.05rem; font-size:1.02rem; }
     .about-text strong { color:var(--text); font-weight:500; }
-    .stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-    .stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; text-align:center; box-shadow:var(--shadow); }
+    .stats { display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:minmax(132px,auto); align-content:start; gap:1rem; }
+    .stat-card { display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1rem; text-align:center; box-shadow:var(--shadow); }
     .stat-value { font-size:1.7rem; font-weight:700; color:var(--accent); letter-spacing:-.02em; }
-    .stat-label { font-size:.78rem; color:var(--text-muted); margin-top:.25rem; }
+    .stat-label { max-width:24ch; font-size:.78rem; line-height:1.45; color:var(--text-muted); margin-top:.25rem; }
     .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.15rem 1.3rem; box-shadow:var(--shadow); transition:border-color .2s,box-shadow .2s; }
     .card:hover { border-color:rgba(2,132,199,.3); box-shadow:var(--shadow-md); }
     .org-logo-img { width:52px; height:52px; border-radius:10px; object-fit:contain; background:#fff; border:1px solid var(--border); padding:5px; flex-shrink:0; }
@@ -253,16 +288,23 @@
     .pub-title { font-weight:600; font-size:.98rem; margin-bottom:.3rem; }
     .pub-meta { font-size:.86rem; color:var(--text-muted); }
     .skills-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:.75rem; }
+    .skills-column { display:grid; align-content:start; gap:.75rem; min-width:0; }
     .skill-group { min-width:0; padding:.85rem 1rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); }
     .skill-group h3 { font-size:.8rem; font-weight:600; margin-bottom:.45rem; color:var(--text); }
     .skill-list { display:flex; flex-wrap:wrap; gap:.3rem; }
     .skill-list span { font-size:.72rem; padding:.18rem .45rem; border-radius:999px; background:var(--bg); border:1px solid var(--border); color:var(--text-muted); }
-    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.35rem; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:1.35rem; }
     .info-card h3 { font-size:1rem; font-weight:600; margin-bottom:.3rem; display:flex; align-items:center; gap:.55rem; }
     .info-card .meta { font-size:.84rem; color:var(--accent); margin-bottom:.7rem; font-family:'JetBrains Mono',monospace; }
     .info-card p, .info-card ul { font-size:.9rem; color:var(--text-muted); }
     .info-card ul { padding-left:1.1rem; }
     .info-card li { margin-bottom:.3rem; }
+    .education-timeline { position:relative; display:grid; gap:.85rem; padding-left:1.7rem; }
+    .education-timeline::before { content:""; position:absolute; top:.75rem; bottom:.75rem; left:.42rem; width:2px; background:linear-gradient(var(--accent),var(--accent-2)); opacity:.55; }
+    .education-entry { position:relative; padding:1rem 1.2rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); }
+    .education-entry::before { content:""; position:absolute; left:-1.7rem; top:1.3rem; width:.72rem; height:.72rem; border:2px solid var(--accent); border-radius:50%; background:var(--bg); box-shadow:0 0 0 4px var(--bg); }
+    .education-entry h3 { margin-bottom:.35rem; }
+    .education-entry .meta { margin-bottom:.45rem; }
     .contact { text-align:center; padding-bottom:3rem; }
     .contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:1.4rem; }
     .contact-link { display:inline-flex; align-items:center; gap:.45rem; padding:.7rem 1.3rem; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; color:var(--text); font-weight:500; font-size:.88rem; transition:all .2s; box-shadow:var(--shadow); }
@@ -272,12 +314,12 @@
     footer { border-top:1px solid var(--border); padding:1rem 1.25rem; text-align:center; font-size:.82rem; line-height:1.5; color:var(--text-muted); background:var(--bg-elevated); }
     footer p { max-width:960px; margin:0 auto; }
 
-    .blog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.25rem; }
+    .blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); align-items:start; gap:1.25rem; }
     .blog-card { display:flex; flex-direction:column; }
     .blog-meta { font-size:.78rem; color:var(--accent); font-family:'JetBrains Mono',monospace; margin-bottom:.4rem; }
     .blog-title { font-weight:600; font-size:1.05rem; margin-bottom:.5rem; line-height:1.35; color:var(--text); }
     .blog-card:hover .blog-title { color:var(--accent); }
-    .blog-excerpt { font-size:.9rem; color:var(--text-muted); flex-grow:1; margin-bottom:.9rem; }
+    .blog-excerpt { font-size:.9rem; color:var(--text-muted); margin-bottom:.9rem; }
     .blog-link { font-size:.85rem; font-weight:500; }
     .updates-list { display:flex; flex-direction:column; gap:1rem; }
     .update-item { display:grid; grid-template-columns:100px 1fr; gap:1rem; align-items:start; }
@@ -305,7 +347,7 @@
       .hero {
         min-height: auto !important;
         height: auto !important;
-        padding: 4.5rem 1rem 1.5rem !important;
+        padding: 4.5rem 1rem 1rem !important;
         align-items: flex-start;
       }
       .hero-inner {
@@ -314,15 +356,14 @@
         gap: 1rem;
         align-items: start;
       }
-      .hero-photo { order: -1; width: 132px; height: 132px; margin: 0 auto 0.25rem; }
+      .hero-photo { order: -1; width: 132px; height: 132px; margin: 0 auto 1.5rem; }
       .hero-badge { margin-bottom: 0.7rem; }
-      .hero h1 { margin-bottom: 0.45rem; font-size: clamp(1.7rem, 7vw, 2.2rem); }
+      .hero h1 { margin: 0.35rem 0 0.3rem; font-size: clamp(1.7rem, 7vw, 2.2rem); }
       .hero-subtitle { margin-bottom: 0.75rem !important; }
-      .hero-location { margin-bottom: 0.85rem !important; }
       .hero-tags { margin-bottom: 1rem !important; gap: 0.35rem; }
       .hero-actions { margin-top: 0; }
       .hero-subtitle { margin-left: auto; margin-right: auto; font-size: 1rem; text-align:center; }
-      .hero-tags, .hero-actions, .hero-location { justify-content: center; }
+      .hero-tags, .hero-actions { justify-content: center; }
       .hero-actions { flex-direction: column; align-items: stretch; max-width: 280px; margin: 0 auto; }
       .hero-actions .btn { justify-content: center; width: 100%; }
 
@@ -523,10 +564,11 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav>
     <div class="nav-inner">
       <a class="nav-brand" href="#home" aria-label="Md Shahadat Hossen Shuvo — home">
-        <span class="nav-brand-name">SHUVO</span>
+        <span class="nav-brand-name">Shuvo, M.S.H.</span>
       </a>
       <ul class="nav-links" id="navLinks">
           <li><a href="#about">About</a></li>
@@ -551,16 +593,13 @@
     </div>
   </nav>
 
+  <main id="main-content">
   <header class="hero" id="home">
     <div class="hero-inner">
       <div>
         <div class="hero-badge">Seeking graduate research opportunities</div>
         <h1 aria-label="Md Shahadat Hossen Shuvo"><span class="typed-name" aria-hidden="true"><span class="typed-prefix">Md Shahadat Hossen </span><span class="typed-accent">Shuvo</span></span></h1>
         <p class="hero-subtitle">Medical Physics &amp; Biomedical Engineering graduate researching reliable AI for cancer care, with a focus on <strong style="color:var(--text)">cross-population radiomics and dosiomics, quantitative imaging, radiation therapy, and explainable machine learning</strong> for underrepresented South Asian cohorts.</p>
-        <div class="hero-location">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          Chandpur, Bangladesh
-        </div>
         <div class="hero-tags">
           <span class="tag">Radiomics</span><span class="tag">Dosiomics</span><span class="tag">Explainable AI</span>
           <span class="tag">Radiation Oncology</span><span class="tag">Domain Shift</span><span class="tag">Medical Imaging</span>
@@ -580,10 +619,41 @@
           </a>
         </div>
       </div>
-      <div class="hero-photo">
+      <button class="hero-photo" id="profileAnimation" type="button" aria-label="Preview linear accelerator treatment animation">
         <div class="photo-ring"></div>
-        <img src="profile.jpg" alt="Md Shahadat Hossen Shuvo" />
-      </div>
+        <img src="profile.jpg" alt="" />
+        <svg class="linac-overlay" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="torsoGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#38bdf8" stop-opacity="0" />
+              <stop offset=".5" stop-color="#38bdf8" stop-opacity=".2" />
+              <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="fieldScan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#38bdf8" stop-opacity="0" /><stop offset=".5" stop-color="#e0f2fe" /><stop offset="1" stop-color="#38bdf8" stop-opacity="0" /></linearGradient>
+            <clipPath id="torsoClip"><rect x="40" y="238" width="280" height="82" rx="8" /></clipPath>
+          </defs>
+          <circle class="gantry-track" cx="180" cy="180" r="170" />
+          <circle class="gantry-track-marker" cx="180" cy="10" r="3" />
+          <g class="gantry-rotor">
+            <rect class="mlc-housing" x="151" y="32" width="58" height="8" rx="3" />
+            <path class="mlc-leaf" d="M160 33v5m7-5v5m7-5v4m14-4v4m7-4v5m7-5v5" />
+            <g>
+              <path class="linac-head" d="M145 10q0-9 9-9h52q9 0 9 9v8q0 8-8 8h-54q-8 0-8-8z" />
+              <path class="linac-detail" d="M154 8h52M154 20h52" />
+              <circle cx="180" cy="14" r="3" fill="var(--accent)" />
+              <path class="linac-head" d="M157 26h46v6h-46z" />
+            </g>
+          </g>
+          <g class="treatment-field" clip-path="url(#torsoClip)">
+            <rect x="40" y="238" width="280" height="82" fill="url(#torsoGlow)" />
+            <path class="field-scanline" d="M42 270h276" />
+          </g>
+          <g>
+            <path class="couch-baseplate" d="M92 323h176l-9 11H101z" />
+            <path class="couch-detail" d="M111 328h138m-71 7v13m-29 0h58m-71 4h84" />
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -899,15 +969,26 @@
   <section id="education">
     <div class="section-inner">
       <div class="section-header"><div class="section-label">Education</div><h2 class="section-title">Academic Background</h2></div>
-      <div class="card info-card">
-        <h3>
-          <img src="assets/logos/gono.png" alt="Gono Bishwabidyalay" class="org-logo-img sm" />
-          BSc in Medical Physics &amp; Biomedical Engineering
-        </h3>
-        <div class="meta">Gono Bishwabidyalay · Oct 2021 - Oct 2025 · Degree published Apr 2026</div>
-        <p>CGPA 3.63 / 4.00 · University Merit Scholarship (multiple semesters)</p>
-        <p style="margin-top:.55rem">Coursework: radiation oncology physics, treatment planning, dosimetry, radiation biology, digital signal &amp; image processing, biostatistics, brachytherapy, nuclear medicine, radiological health and safety.</p>
-        <p style="margin-top:.55rem"><strong>Earlier education:</strong> HSC, Savar Cantonment Public School &amp; College (GPA 4.33/5.00, 2019) · SSC, Savar Cantonment Board Boys High School (GPA 5.00/5.00, 2017; Board Merit Scholarship).</p>
+      <div class="education-timeline">
+        <article class="education-entry info-card">
+          <h3>
+            <img src="assets/logos/gono.png" alt="Gono Bishwabidyalay" class="org-logo-img sm" />
+            BSc in Medical Physics &amp; Biomedical Engineering
+          </h3>
+          <div class="meta">Gono Bishwabidyalay · Oct 2021 - Oct 2025 · Degree published Apr 2026</div>
+          <p>CGPA 3.63 / 4.00 · University Merit Scholarship (multiple semesters)</p>
+          <p style="margin-top:.55rem">Coursework: radiation oncology physics, treatment planning, dosimetry, radiation biology, digital signal &amp; image processing, biostatistics, brachytherapy, nuclear medicine, radiological health and safety.</p>
+        </article>
+        <article class="education-entry info-card">
+          <h3><img src="assets/logos/hsc-scpsc.png" alt="Savar Cantonment Public School &amp; College" class="org-logo-img sm" />Higher Secondary Certificate (HSC)</h3>
+          <div class="meta">Savar Cantonment Public School &amp; College · 2017 - 2019</div>
+          <p>GPA 4.33 / 5.00</p>
+        </article>
+        <article class="education-entry info-card">
+          <h3><img src="assets/logos/ssc-scbbhs.png" alt="Savar Cantonment Board Boys High School" class="org-logo-img sm" />Secondary School Certificate (SSC)</h3>
+          <div class="meta">Savar Cantonment Board Boys High School · 2015 - 2017</div>
+          <p>GPA 5.00 / 5.00 · Board Merit Scholarship</p>
+        </article>
       </div>
     </div>
   </section>
@@ -915,22 +996,30 @@
   <!-- Recognition -->
   <section id="recognition" style="background:var(--bg-elevated)">
     <div class="section-inner">
-      <div class="section-header"><div class="section-label">Recognition</div><h2 class="section-title">Awards &amp; Honours</h2></div>
-      <div class="card info-card">
-        <ul>
-          <li><strong>1st Place &amp; Best Poster Presentation Award</strong> (2025): 4th ICMPROI 2025, Dhaka · Bangladesh Medical Physics Society / BRAC University · Patient-specific IMRT QA · <a href="https://afomp.org/2025/02/27/nmo-activity-report-icmproi-2025-dhaka-bangladesh/" target="_blank" rel="noopener">Award results (AFOMP report)</a></li>
-          <li><strong>Finalist</strong> (2023): 1st Biology &amp; Bioinformatics Olympiad (3,000+ applicants) · BioPC, Bangladesh</li>
-          <li><strong>University Merit Scholarship</strong> (2022-2026): Multiple semesters · Gono Bishwabidyalay</li>
-          <li><strong>Quarter-Finalist</strong> (2023): Climate Science Olympiad (International)</li>
-          <li><strong>Founding Member &amp; Organizer</strong>: Community Care Initiative · Recurring outreach at old-age homes, schools, and orphanages · <a href="https://event-oct-2026.netlify.app/" target="_blank" rel="noopener">Community project</a></li>
-          <li><strong>Volunteer &amp; Relief Organizer</strong>: Bangladesh flood relief in Sylhet (2022) and Cumilla (2024)</li>
-          <li><strong>Top 100</strong> (2023): National Marketing Olympiad · AMF / AIUB</li>
-          <li><strong>Generative AI for Marketing</strong> (2025): Professional Certificate · American Marketing Association</li>
-          <li><strong>Board Merit Scholarship</strong> (2017): SSC · Bangladesh Education Board</li>
-          <li><strong>Government Merit Scholarship</strong> (2014): Class 8 / JSC · Ministry of Education</li>
-          <li><strong>Government Merit Scholarship</strong> (2011): Class 5 / Primary · Ministry of Primary &amp; Mass Education</li>
-          <li><strong>Best Reader Award</strong> (2015): Bishwo Sahitto Kendro</li>
-        </ul>
+      <div class="section-header"><div class="section-label">Recognition</div><h2 class="section-title">Awards, Honours &amp; Community Service</h2></div>
+      <div class="two-col">
+        <div class="card info-card">
+          <h3>Awards &amp; Honours</h3>
+          <ul>
+            <li><strong>1st Place &amp; Best Poster Presentation Award</strong> (2025): 4th ICMPROI 2025, Dhaka · Bangladesh Medical Physics Society / BRAC University · Patient-specific IMRT QA · <a href="https://afomp.org/2025/02/27/nmo-activity-report-icmproi-2025-dhaka-bangladesh/" target="_blank" rel="noopener">Award results (AFOMP report)</a></li>
+            <li><strong>Finalist</strong> (2023): 1st Biology &amp; Bioinformatics Olympiad (3,000+ applicants) · BioPC, Bangladesh</li>
+            <li><strong>University Merit Scholarship</strong> (2022-2026): Multiple semesters · Gono Bishwabidyalay</li>
+            <li><strong>Quarter-Finalist</strong> (2023): Climate Science Olympiad (International)</li>
+            <li><strong>Top 100</strong> (2023): National Marketing Olympiad · AMF / AIUB</li>
+            <li><strong>Generative AI for Marketing</strong> (2025): Professional Certificate · American Marketing Association</li>
+            <li><strong>Board Merit Scholarship</strong> (2017): SSC · Bangladesh Education Board</li>
+            <li><strong>Government Merit Scholarship</strong> (2014): Class 8 / JSC · Ministry of Education</li>
+            <li><strong>Government Merit Scholarship</strong> (2011): Class 5 / Primary · Ministry of Primary &amp; Mass Education</li>
+            <li><strong>Best Reader Award</strong> (2015): Bishwo Sahitto Kendro</li>
+          </ul>
+        </div>
+        <div class="card info-card">
+          <h3>Volunteer &amp; Community Service</h3>
+          <ul>
+            <li><strong>Founding Member &amp; Organizer, Community Care Initiative</strong>: Co-founded and organized recurring meal-preparation and outreach drives supporting Astha Nibas Old Age Home, Wasil Uddin Ahmadnagar Madrasah, Ma Ayesha Siddika Mohila Madrasah &amp; Orphanage, and other community organizations. <a href="https://event-oct-2026.netlify.app/" target="_blank" rel="noopener">Community project</a></li>
+            <li><strong>Volunteer &amp; Relief Organizer, Bangladesh Flood Relief</strong> (Sylhet 2022; Cumilla 2024): Organized and joined on-the-ground team relief efforts, delivering food and essential supplies to flood-affected families.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -940,11 +1029,15 @@
     <div class="section-inner">
       <div class="section-header"><div class="section-label">Skills</div><h2 class="section-title">Technical Proficiencies</h2></div>
       <div class="skills-grid">
-        <div class="skill-group"><h3>Clinical &amp; Imaging</h3><div class="skill-list"><span>Radiomics</span><span>Dosiomics</span><span>DICOM / PACS</span><span>Elekta Monaco</span><span>Varian Eclipse</span><span>IMRT QA</span><span>VMAT</span><span>DIBH-3DCRT</span><span>EPID</span><span>Ionisation chamber arrays</span><span>CT Image Quality</span><span>MTF / NPS / SNR / CNR / LCD</span><span>Treatment Planning</span><span>3D Slicer</span><span>IndoQCT</span></div></div>
-        <div class="skill-group"><h3>Programming &amp; AI</h3><div class="skill-list"><span>Python</span><span>PyRadiomics</span><span>SHAP</span><span>PyTorch</span><span>scikit-learn</span><span>MATLAB</span><span>Embedded C / Arduino</span><span>EMG signal processing</span><span>FastAPI</span><span>SQLite</span><span>Docker</span></div></div>
-        <div class="skill-group"><h3>Research Methods</h3><div class="skill-list"><span>Cross-population domain shift</span><span>Mann-Whitney U</span><span>FDR correction</span><span>PCA</span><span>Uncertainty quantification</span><span>Statistical hypothesis testing</span><span>Clinical QA</span><span>Cancer bioinformatics</span></div></div>
-        <div class="skill-group"><h3>Web &amp; Tools</h3><div class="skill-list"><span>HTML / CSS / JS</span><span>Docker</span><span>Git</span><span>WordPress</span><span>Canva</span></div></div>
-        <div class="skill-group"><h3>Language &amp; Credentials</h3><div class="skill-list"><span>IELTS 7.5 Academic</span><span>ICTP Applied ML</span><span>Medical Physics Summer Course</span><span>Rayos Contra Cancer EBRT</span></div></div>
+        <div class="skills-column">
+          <div class="skill-group"><h3>Clinical &amp; Imaging</h3><div class="skill-list"><span>Radiomics</span><span>Dosiomics</span><span>DICOM / PACS</span><span>Elekta Monaco</span><span>Varian Eclipse</span><span>IMRT QA</span><span>VMAT</span><span>DIBH-3DCRT</span><span>EPID</span><span>Ionisation chamber arrays</span><span>CT Image Quality</span><span>MTF / NPS / SNR / CNR / LCD</span><span>Treatment Planning</span><span>3D Slicer</span><span>IndoQCT</span></div></div>
+          <div class="skill-group"><h3>Research Methods</h3><div class="skill-list"><span>Cross-population domain shift</span><span>Mann-Whitney U</span><span>FDR correction</span><span>PCA</span><span>Uncertainty quantification</span><span>Statistical hypothesis testing</span><span>Clinical QA</span><span>Cancer bioinformatics</span></div></div>
+          <div class="skill-group"><h3>Language &amp; Credentials</h3><div class="skill-list"><span>IELTS 7.5 Academic</span><span>ICTP Applied ML</span><span>Medical Physics Summer Course</span><span>Rayos Contra Cancer EBRT</span></div></div>
+        </div>
+        <div class="skills-column">
+          <div class="skill-group"><h3>Programming &amp; AI</h3><div class="skill-list"><span>Python</span><span>PyRadiomics</span><span>SHAP</span><span>PyTorch</span><span>scikit-learn</span><span>MATLAB</span><span>Embedded C / Arduino</span><span>EMG signal processing</span><span>FastAPI</span><span>SQLite</span><span>Docker</span></div></div>
+          <div class="skill-group"><h3>Web &amp; Tools</h3><div class="skill-list"><span>HTML / CSS / JS</span><span>Docker</span><span>Git</span><span>WordPress</span><span>Canva</span></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1038,6 +1131,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer><p>© 2026 Md Shahadat Hossen Shuvo · Researching reliable medical AI beyond the training distribution.</p></footer>
 
@@ -1045,6 +1139,18 @@
     (function(){
       const root=document.documentElement, btn=document.getElementById('themeToggle');
       const sun=btn.querySelector('.icon-sun'), moon=btn.querySelector('.icon-moon');
+      const profileAnimation = document.getElementById('profileAnimation');
+      if (profileAnimation) {
+        let deliveryTimer;
+        profileAnimation.addEventListener('click', () => {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          profileAnimation.classList.remove('is-delivering');
+          void profileAnimation.offsetWidth;
+          profileAnimation.classList.add('is-delivering');
+          window.clearTimeout(deliveryTimer);
+          deliveryTimer = window.setTimeout(() => profileAnimation.classList.remove('is-delivering'), 6700);
+        });
+      }
       const typedName = document.querySelector('.typed-name');
       if (typedName && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const segments = Array.from(typedName.children).map((element) => ({
@@ -1116,6 +1222,22 @@
           });
         });
       })();
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const revealTargets = document.querySelectorAll('section .section-header, section .section-inner > :not(.section-header)');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+        revealTargets.forEach((target) => {
+          target.classList.add('scroll-reveal');
+          revealObserver.observe(target);
+        });
+      }
 
       // Liquid surface on cards & buttons
       if (window.matchMedia('(pointer: fine)').matches) {
